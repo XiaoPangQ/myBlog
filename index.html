@@ -8,19 +8,49 @@
       name="description"
       content="记录技术学习、面试准备与工程实践的个人博客。" />
     <title>Zinx 的博客</title>
+    <meta name="theme-color" content="#f7f5ef" />
     <style>
       :root {
+        color-scheme: light;
         --ink: #17211b;
         --muted: #68746c;
         --paper: #f7f5ef;
         --surface: #fffdf8;
         --line: #deddd3;
         --green: #2f6f54;
+        --green-deep: #2f6f54;
         --green-soft: #dce9df;
         --orange: #c86b3c;
         --yellow: #f0c96a;
+        --grain: #c5c9bc;
+        --topbar: rgb(247 245 239 / 92%);
+        --wide-text: #f4f7ef;
+        --wide-muted: #dce9df;
+        --shadow-wide: #bfd4c2;
+        --image-bed: #e8ebe4;
+        --dialog-line: rgba(255, 253, 248, 0.65);
         --serif: Georgia, 'Noto Serif SC', 'Songti SC', serif;
         --sans: 'Avenir Next', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      }
+      html[data-theme='dark'] {
+        color-scheme: dark;
+        --ink: #e7e5da;
+        --muted: #9aa79d;
+        --paper: #131915;
+        --surface: #1b2420;
+        --line: #2d372f;
+        --green: #7fbf9c;
+        --green-deep: #2c6b4e;
+        --green-soft: #223529;
+        --orange: #e0916a;
+        --yellow: #d6b261;
+        --grain: #3a463e;
+        --topbar: rgb(19 25 21 / 92%);
+        --wide-text: #f2f6ef;
+        --wide-muted: #cfe3d7;
+        --shadow-wide: #0b110d;
+        --image-bed: #202924;
+        --dialog-line: rgba(231, 229, 218, 0.16);
       }
       * {
         box-sizing: border-box;
@@ -36,6 +66,9 @@
         font-family: var(--sans);
         line-height: 1.7;
         -webkit-font-smoothing: antialiased;
+        transition:
+          background-color 300ms ease,
+          color 300ms ease;
       }
       body::before {
         content: '';
@@ -43,9 +76,13 @@
         inset: 0;
         pointer-events: none;
         opacity: 0.32;
-        background-image: radial-gradient(#c5c9bc 0.7px, transparent 0.7px);
+        background-image: radial-gradient(var(--grain) 0.7px, transparent 0.7px);
         background-size: 18px 18px;
         mask-image: linear-gradient(to bottom, black, transparent 72%);
+        transition: opacity 300ms ease;
+      }
+      html[data-theme='dark'] body::before {
+        opacity: 0.22;
       }
       a {
         color: inherit;
@@ -57,11 +94,19 @@
         padding: 28px 32px 72px;
       }
       .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-bottom: 22px;
+        padding: 14px 0 16px;
         border-bottom: 1px solid var(--line);
+        background: var(--topbar);
+        backdrop-filter: blur(10px);
+        transition:
+          background-color 300ms ease,
+          border-color 300ms ease;
       }
       .identity {
         display: inline-flex;
@@ -178,6 +223,25 @@
         align-items: center;
         height: 24px;
       }
+      .theme-toggle {
+        width: 30px;
+        padding: 0;
+        border: 0;
+        color: var(--green);
+        background: transparent;
+        font-size: 1.05rem;
+        line-height: 1;
+        cursor: pointer;
+        transition:
+          color 180ms ease,
+          transform 180ms ease;
+      }
+      .theme-toggle:hover,
+      .theme-toggle:focus-visible {
+        color: var(--orange);
+        outline: none;
+        transform: translateY(-2px);
+      }
       .intro {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 230px;
@@ -244,7 +308,8 @@
         transition:
           transform 180ms ease,
           box-shadow 180ms ease,
-          border-color 180ms ease;
+          border-color 180ms ease,
+          background-color 180ms ease;
       }
       .card:hover {
         border-color: var(--green);
@@ -285,17 +350,17 @@
       }
       .card.wide {
         grid-column: span 2;
-        background: var(--green);
-        color: #f4f7ef;
-        border-color: var(--green);
+        background: var(--green-deep);
+        color: var(--wide-text);
+        border-color: var(--green-deep);
       }
       .card.wide p,
       .card.wide .card-label,
       .card.wide .card-arrow {
-        color: #dce9df;
+        color: var(--wide-muted);
       }
       .card.wide:hover {
-        box-shadow: 7px 7px 0 #bfd4c2;
+        box-shadow: 7px 7px 0 var(--shadow-wide);
       }
       footer {
         display: flex;
@@ -326,7 +391,7 @@
         max-height: calc(100vh - 48px);
         overflow: auto;
         padding: 28px;
-        border: 1px solid rgba(255, 253, 248, 0.65);
+        border: 1px solid var(--dialog-line);
         background: var(--surface);
         box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
       }
@@ -358,7 +423,7 @@
         display: grid;
         place-items: center;
         overflow: hidden;
-        background: #e8ebe4;
+        background: var(--image-bed);
         box-shadow: inset 0 0 0 1px rgba(23, 33, 27, 0.08);
       }
       .wallpaper-image {
@@ -719,6 +784,18 @@
         }
       }
     </style>
+    <script>
+      ;(function () {
+        var theme = 'light'
+        try {
+          var stored = localStorage.getItem('blog-theme')
+          if (stored === 'dark' || stored === 'light') theme = stored
+          else if (matchMedia('(prefers-color-scheme: dark)').matches)
+            theme = 'dark'
+        } catch (error) {}
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
   </head>
   <body>
     <main class="shell">
@@ -733,8 +810,15 @@
           ></a
         >
         <nav class="top-actions" aria-label="快捷入口">
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="切换到夜间模式"
+            title="切换到夜间模式">
+            ☾
+          </button>
           <button class="wallpaper-trigger" type="button">看看风景</button>
-          <a class="top-link game-link" href="snakeGame.html">玩玩游戏</a>
+          <a class="top-link game-link" href="indexGames.html">玩玩游戏</a>
           <a class="top-link" href="resume.html">关于博主</a>
         </nav>
       </header>
@@ -1090,6 +1174,41 @@
       })
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && !wallpaperModal.hidden) closeWallpaper()
+      })
+
+      const themeToggle = document.querySelector('.theme-toggle')
+      const themeMeta = document.querySelector('meta[name="theme-color"]')
+
+      function applyTheme(theme) {
+        const dark = theme === 'dark'
+        document.documentElement.dataset.theme = theme
+        const label = dark ? '切换到日间模式' : '切换到夜间模式'
+        themeToggle.textContent = dark ? '☀' : '☾'
+        themeToggle.setAttribute('aria-label', label)
+        themeToggle.title = label
+        if (themeMeta)
+          themeMeta.setAttribute('content', dark ? '#131915' : '#f7f5ef')
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const next =
+          document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+        applyTheme(next)
+        try {
+          localStorage.setItem('blog-theme', next)
+        } catch (error) {}
+      })
+
+      applyTheme(document.documentElement.dataset.theme || 'light')
+
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (
+        event,
+      ) => {
+        let stored = null
+        try {
+          stored = localStorage.getItem('blog-theme')
+        } catch (error) {}
+        if (!stored) applyTheme(event.matches ? 'dark' : 'light')
       })
     </script>
   </body>

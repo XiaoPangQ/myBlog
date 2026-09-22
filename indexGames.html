@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/jpeg" href="images/avatar.jpeg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Zinx 街机厅：贪吃蛇、冒险岛大冒险、鹈鹕骑车，投一币，开一局。" />
+    <title>ZINX ARCADE · 游戏大厅</title>
+    <meta name="theme-color" content="#0b0e1a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0e1a;
+        --bg-glow: #10162b;
+        --panel: #141a30;
+        --panel-edge: #232c4e;
+        --text: #e4e9f6;
+        --muted: #8d99bd;
+        --cyan: #2fe0d0;
+        --magenta: #ff5da2;
+        --amber: #ffc94d;
+        --violet: #8f7bff;
+        --btn-text: #08111f;
+        --shadow: rgb(0 0 0 / 55%);
+        --pixel: 'Press Start 2P', 'Courier New', monospace;
+        --body: 'Avenir Next', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      }
+      html[data-theme='light'] {
+        color-scheme: light;
+        --bg: #f2f0e6;
+        --bg-glow: #e9ecdf;
+        --panel: #fffdf6;
+        --panel-edge: #d9d5c2;
+        --text: #232840;
+        --muted: #6c7189;
+        --cyan: #0a9b93;
+        --magenta: #d63d7e;
+        --amber: #c98a06;
+        --violet: #6a58e8;
+        --btn-text: #ffffff;
+        --shadow: rgb(35 40 64 / 18%);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        color: var(--text);
+        background:
+          radial-gradient(
+            ellipse 90% 50% at 50% -12%,
+            rgb(47 224 208 / 0.09),
+            transparent
+          ),
+          radial-gradient(
+            ellipse 70% 45% at 88% 8%,
+            rgb(255 93 162 / 0.08),
+            transparent
+          ),
+          var(--bg);
+        font-family: var(--body);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background-color 300ms ease,
+          color 300ms ease;
+      }
+      .frame {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 26px 28px 64px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .nav a.back {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        text-decoration: none;
+        transition: color 160ms ease;
+      }
+      .nav a.back::before {
+        content: '←';
+        transition: transform 160ms ease;
+      }
+      .nav a.back:hover,
+      .nav a.back:focus-visible {
+        color: var(--cyan);
+        outline: none;
+      }
+      .nav a.back:hover::before {
+        transform: translateX(-3px);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .coin-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border: 1px solid var(--panel-edge);
+        border-radius: 999px;
+        color: var(--amber);
+        font-family: var(--pixel);
+        font-size: 0.5rem;
+        letter-spacing: 0.08em;
+      }
+      .theme-toggle {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 1px solid var(--panel-edge);
+        border-radius: 50%;
+        color: var(--amber);
+        background: var(--panel);
+        font-size: 0.95rem;
+        line-height: 1;
+        cursor: pointer;
+        transition:
+          color 160ms ease,
+          border-color 160ms ease,
+          transform 160ms ease;
+      }
+      .theme-toggle:hover,
+      .theme-toggle:focus-visible {
+        color: var(--cyan);
+        border-color: var(--cyan);
+        outline: none;
+        transform: rotate(24deg);
+      }
+      .screen {
+        position: relative;
+        margin-top: 44px;
+        padding: clamp(40px, 7vw, 72px) 28px 46px;
+        border: 1px solid var(--panel-edge);
+        border-radius: 18px;
+        background: var(--bg-glow);
+        text-align: center;
+        overflow: hidden;
+        transition:
+          background-color 300ms ease,
+          border-color 300ms ease;
+      }
+      .screen::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          to bottom,
+          transparent 0 3px,
+          rgb(0 0 0 / 7%) 3px 4px
+        );
+      }
+      .kicker {
+        color: var(--magenta);
+        font-family: var(--pixel);
+        font-size: clamp(0.5rem, 1.4vw, 0.66rem);
+        letter-spacing: 0.3em;
+      }
+      .screen h1 {
+        margin: 22px 0 10px;
+        font-family: var(--body);
+        font-size: clamp(2.5rem, 7vw, 4.4rem);
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-shadow:
+          0 0 16px rgb(47 224 208 / 45%),
+          0 0 46px rgb(47 224 208 / 22%);
+      }
+      .screen .sub {
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+      .press-start {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 30px;
+        color: var(--amber);
+        font-family: var(--pixel);
+        font-size: clamp(0.52rem, 1.6vw, 0.72rem);
+        letter-spacing: 0.18em;
+      }
+      .press-start .cursor {
+        animation: blink 1s steps(1) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .marquee {
+        margin-top: 38px;
+        overflow: hidden;
+        border-block: 1px solid var(--panel-edge);
+        padding: 9px 0;
+      }
+      .marquee-track {
+        display: flex;
+        gap: 46px;
+        width: max-content;
+        color: var(--muted);
+        font-family: var(--pixel);
+        font-size: 0.52rem;
+        letter-spacing: 0.16em;
+        white-space: nowrap;
+        animation: scroll 26s linear infinite;
+      }
+      .marquee-track b {
+        color: var(--cyan);
+        font-weight: 400;
+      }
+      @keyframes scroll {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .hall {
+        margin-top: 46px;
+      }
+      .hall-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+      .hall-head h2 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+      .hall-head span {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+      .cabinets {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .cabinet {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--panel-edge);
+        border-radius: 16px;
+        background: var(--panel);
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        transition:
+          transform 200ms ease,
+          border-color 200ms ease,
+          box-shadow 200ms ease;
+      }
+      .cabinet:hover,
+      .cabinet:focus-visible {
+        outline: none;
+        transform: translateY(-6px);
+        border-color: var(--accent);
+        box-shadow: 0 18px 40px var(--shadow);
+      }
+      .cabinet .crt {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 168px;
+        background: linear-gradient(
+          135deg,
+          var(--art-a),
+          var(--art-b)
+        );
+        overflow: hidden;
+      }
+      .cabinet .crt::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          to bottom,
+          transparent 0 3px,
+          rgb(0 0 0 / 12%) 3px 4px
+        );
+      }
+      .cabinet .crt::after {
+        content: '● REC';
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        color: rgb(255 255 255 / 78%);
+        font-family: var(--pixel);
+        font-size: 0.44rem;
+        letter-spacing: 0.14em;
+      }
+      .cabinet .crt .game-emoji {
+        font-size: 3.4rem;
+        filter: drop-shadow(0 6px 14px rgb(0 0 0 / 35%));
+        transition: transform 200ms ease;
+      }
+      .cabinet:hover .game-emoji,
+      .cabinet:focus-visible .game-emoji {
+        transform: scale(1.12) rotate(-4deg);
+      }
+      .cabinet .crt .game-en {
+        position: absolute;
+        bottom: 12px;
+        color: rgb(255 255 255 / 88%);
+        font-family: var(--pixel);
+        font-size: 0.5rem;
+        letter-spacing: 0.22em;
+        text-shadow: 0 2px 6px rgb(0 0 0 / 45%);
+      }
+      .cabinet .panel-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 8px;
+        padding: 18px 18px 16px;
+      }
+      .cabinet h3 {
+        font-size: 1.18rem;
+        font-weight: 700;
+      }
+      .cabinet .desc {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      .cabinet .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: auto;
+        padding-top: 12px;
+      }
+      .cabinet .tags span {
+        padding: 3px 10px;
+        border: 1px solid var(--panel-edge);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 0.68rem;
+      }
+      .cabinet .insert {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px dashed var(--panel-edge);
+        color: var(--accent);
+        font-family: var(--pixel);
+        font-size: 0.52rem;
+        letter-spacing: 0.14em;
+      }
+      .cabinet .insert .stars {
+        color: var(--amber);
+      }
+      .snake-card {
+        --accent: var(--cyan);
+        --art-a: #0f766e;
+        --art-b: #134e4a;
+      }
+      .jump-card {
+        --accent: var(--magenta);
+        --art-a: #c2410c;
+        --art-b: #86198f;
+      }
+      .ride-card {
+        --accent: var(--violet);
+        --art-a: #1d4ed8;
+        --art-b: #4c1d95;
+      }
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 54px;
+        padding-top: 18px;
+        border-top: 1px solid var(--panel-edge);
+        color: var(--muted);
+        font-size: 0.76rem;
+      }
+      footer .hi {
+        font-family: var(--pixel);
+        font-size: 0.5rem;
+        letter-spacing: 0.14em;
+        color: var(--amber);
+      }
+      @media (max-width: 860px) {
+        .cabinets {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .frame {
+          padding: 20px 16px 48px;
+        }
+        .screen {
+          margin-top: 30px;
+        }
+        footer {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+    <script>
+      ;(function () {
+        var theme = 'dark'
+        try {
+          var stored = localStorage.getItem('blog-theme')
+          if (stored === 'dark' || stored === 'light') theme = stored
+          else if (matchMedia('(prefers-color-scheme: light)').matches)
+            theme = 'light'
+        } catch (error) {}
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
+  </head>
+  <body>
+    <div class="frame">
+      <nav class="nav" aria-label="页面导航">
+        <a class="back" href="index.html">返回博客首页</a>
+        <div class="nav-right">
+          <span class="coin-chip">🪙 COIN ×3</span>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="切换到日间模式"
+            title="切换主题">
+            ☀
+          </button>
+        </div>
+      </nav>
+
+      <header class="screen">
+        <p class="kicker">ZINX ARCADE EST.2026</p>
+        <h1>游戏大厅</h1>
+        <p class="sub">三台街机已通电 · 投一币，学累了就开一局</p>
+        <p class="press-start">PRESS START<span class="cursor">▮</span></p>
+      </header>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>★ <b>贪吃蛇</b> 已上架</span>
+          <span>★ <b>冒险岛大冒险</b> 已上架</span>
+          <span>★ <b>鹈鹕骑车</b> 已上架</span>
+          <span>★ 新游戏持续开发中</span>
+          <span>★ <b>贪吃蛇</b> 已上架</span>
+          <span>★ <b>冒险岛大冒险</b> 已上架</span>
+          <span>★ <b>鹈鹕骑车</b> 已上架</span>
+          <span>★ 新游戏持续开发中</span>
+        </div>
+      </div>
+
+      <main class="hall" aria-labelledby="hall-title">
+        <div class="hall-head">
+          <h2 id="hall-title">选择一台街机</h2>
+          <span>INSERT COIN TO PLAY</span>
+        </div>
+        <div class="cabinets">
+          <a class="cabinet snake-card" href="snakeGame.html">
+            <div class="crt">
+              <span class="game-emoji">🐍</span>
+              <span class="game-en">SNAKE</span>
+            </div>
+            <div class="panel-info">
+              <h3>贪吃蛇</h3>
+              <p class="desc">
+                经典街机玩法：方向键控制小蛇吃苹果，身体越长节奏越快，撞墙或咬到自己就结束，看看你能拿多少分。
+              </p>
+              <div class="tags">
+                <span>街机经典</span><span>方向键</span><span>单局 3 分钟</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★☆</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet jump-card" href="jumpGame.html">
+            <div class="crt">
+              <span class="game-emoji">🏝️</span>
+              <span class="game-en">ISLAND</span>
+            </div>
+            <div class="panel-info">
+              <h3>冒险岛大冒险</h3>
+              <p class="desc">
+                跳跃闯关小游戏，躲避障碍、收集道具，一路向前看你能跑多远。
+              </p>
+              <div class="tags">
+                <span>平台跳跃</span><span>闯关</span><span>手速挑战</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★★</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet ride-card" href="tuhuGame.html">
+            <div class="crt">
+              <span class="game-emoji">🚲</span>
+              <span class="game-en">RIDE</span>
+            </div>
+            <div class="panel-info">
+              <h3>鹈鹕骑车</h3>
+              <p class="desc">
+                3D 骑车游戏，控制鹈鹕骑手在公路上巡航，按自己的节奏骑一段。
+              </p>
+              <div class="tags">
+                <span>3D 模拟</span><span>休闲</span><span>风景线</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★☆☆</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </main>
+
+      <footer>
+        <span>© 2026 ZINX ARCADE · Work hard, play hard.</span>
+        <span class="hi">HI-SCORE 999999</span>
+      </footer>
+    </div>
+    <script>
+      const themeToggle = document.querySelector('.theme-toggle')
+      const themeMeta = document.querySelector('meta[name="theme-color"]')
+
+      function applyTheme(theme) {
+        const light = theme === 'light'
+        document.documentElement.dataset.theme = theme
+        const label = light ? '切换到夜间模式' : '切换到日间模式'
+        themeToggle.textContent = light ? '☾' : '☀'
+        themeToggle.setAttribute('aria-label', label)
+        themeToggle.title = label
+        if (themeMeta)
+          themeMeta.setAttribute('content', light ? '#f2f0e6' : '#0b0e1a')
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const next =
+          document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'
+        applyTheme(next)
+        try {
+          localStorage.setItem('blog-theme', next)
+        } catch (error) {}
+      })
+
+      applyTheme(document.documentElement.dataset.theme || 'dark')
+
+      matchMedia('(prefers-color-scheme: light)').addEventListener('change', (
+        event,
+      ) => {
+        let stored = null
+        try {
+          stored = localStorage.getItem('blog-theme')
+        } catch (error) {}
+        if (!stored) applyTheme(event.matches ? 'light' : 'dark')
+      })
+    </script>
+  </body>
+</html>

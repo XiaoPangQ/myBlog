@@ -5,8 +5,10 @@
     <link rel="icon" type="image/jpeg" href="images/avatar.jpeg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ZinxPang · 全栈开发工程师简历</title>
+    <meta name="theme-color" content="#f7f5ef" />
     <style>
       :root {
+        color-scheme: light;
         --ink: #17211b;
         --muted: #68746c;
         --paper: #f7f5ef;
@@ -17,8 +19,25 @@
         --green-soft: #e5efe7;
         --orange: #c86b3c;
         --yellow: #f0c96a;
+        --grain: #c5c9bc;
+        --nav-bg: rgba(255, 253, 248, 0.76);
         --serif: Georgia, 'Noto Serif SC', 'Songti SC', serif;
         --sans: 'Avenir Next', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      }
+      html[data-theme='dark'] {
+        color-scheme: dark;
+        --ink: #e7e5da;
+        --muted: #9aa79d;
+        --paper: #131915;
+        --surface: #1b2420;
+        --line: #2d372f;
+        --green: #7fbf9c;
+        --green-dark: #2c6b4e;
+        --green-soft: #223529;
+        --orange: #e0916a;
+        --yellow: #d6b261;
+        --grain: #3a463e;
+        --nav-bg: rgba(27, 36, 32, 0.76);
       }
       * {
         box-sizing: border-box;
@@ -31,6 +50,9 @@
         font-family: var(--sans);
         line-height: 1.7;
         -webkit-font-smoothing: antialiased;
+        transition:
+          background-color 300ms ease,
+          color 300ms ease;
       }
       body::before {
         content: '';
@@ -38,9 +60,13 @@
         inset: 0;
         pointer-events: none;
         opacity: 0.3;
-        background-image: radial-gradient(#c5c9bc 0.7px, transparent 0.7px);
+        background-image: radial-gradient(var(--grain) 0.7px, transparent 0.7px);
         background-size: 18px 18px;
         mask-image: linear-gradient(to bottom, black, transparent 78%);
+        transition: opacity 300ms ease;
+      }
+      html[data-theme='dark'] body::before {
+        opacity: 0.22;
       }
       .page {
         position: relative;
@@ -64,6 +90,31 @@
       .back:hover {
         color: var(--orange);
         transform: translateX(-3px);
+      }
+      .page-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .theme-toggle {
+        width: 30px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        color: var(--green);
+        background: transparent;
+        font-size: 1.05rem;
+        line-height: 1;
+        cursor: pointer;
+        transition:
+          color 180ms ease,
+          transform 180ms ease;
+      }
+      .theme-toggle:hover,
+      .theme-toggle:focus-visible {
+        color: var(--orange);
+        outline: none;
+        transform: translateY(-2px);
       }
       header {
         position: relative;
@@ -233,7 +284,7 @@
         padding: 10px 12px;
         border: 1px solid var(--line);
         color: var(--ink);
-        background: rgba(255, 253, 248, 0.76);
+        background: var(--nav-bg);
         text-decoration: none;
         transition:
           transform 180ms ease,
@@ -296,10 +347,31 @@
         }
       }
     </style>
+    <script>
+      ;(function () {
+        var theme = 'light'
+        try {
+          var stored = localStorage.getItem('blog-theme')
+          if (stored === 'dark' || stored === 'light') theme = stored
+          else if (matchMedia('(prefers-color-scheme: dark)').matches)
+            theme = 'dark'
+        } catch (error) {}
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
   </head>
   <body>
     <div class="page">
-      <a class="back" href="index.html">返回首页</a>
+      <div class="page-top">
+        <a class="back" href="index.html">返回首页</a>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="切换到夜间模式"
+          title="切换到夜间模式">
+          ☾
+        </button>
+      </div>
       <header>
         <div class="profile">
           <img class="avatar" src="images/avatar.jpeg" alt="ZinxPang 的头像" />
@@ -443,5 +515,41 @@
       </main>
       <footer>这是一份持续更新中的简历，也是一份正在生长的学习记录。</footer>
     </div>
+    <script>
+      const themeToggle = document.querySelector('.theme-toggle')
+      const themeMeta = document.querySelector('meta[name="theme-color"]')
+
+      function applyTheme(theme) {
+        const dark = theme === 'dark'
+        document.documentElement.dataset.theme = theme
+        const label = dark ? '切换到日间模式' : '切换到夜间模式'
+        themeToggle.textContent = dark ? '☀' : '☾'
+        themeToggle.setAttribute('aria-label', label)
+        themeToggle.title = label
+        if (themeMeta)
+          themeMeta.setAttribute('content', dark ? '#131915' : '#f7f5ef')
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const next =
+          document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+        applyTheme(next)
+        try {
+          localStorage.setItem('blog-theme', next)
+        } catch (error) {}
+      })
+
+      applyTheme(document.documentElement.dataset.theme || 'light')
+
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (
+        event,
+      ) => {
+        let stored = null
+        try {
+          stored = localStorage.getItem('blog-theme')
+        } catch (error) {}
+        if (!stored) applyTheme(event.matches ? 'dark' : 'light')
+      })
+    </script>
   </body>
 </html>

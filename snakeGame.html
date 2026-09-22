@@ -105,9 +105,18 @@
         display: block;
         margin-top: 8px;
       }
+      .home-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .home-links .home-link {
+        margin-top: 0;
+      }
       .home-link {
         display: inline-block;
-        margin-top: 18px;
         padding: 8px 16px;
         border: 1px solid rgba(74, 222, 128, 0.55);
         border-radius: 8px;
@@ -129,17 +138,13 @@
         outline: none;
         transform: translateY(-2px);
       }
-      #overlay.show + .home-link {
+      #overlay.show + .home-links {
         position: fixed;
         bottom: 28px;
         left: 50%;
         z-index: 11;
         margin-top: 0;
         transform: translateX(-50%);
-      }
-      #overlay.show + .home-link:hover,
-      #overlay.show + .home-link:focus-visible {
-        transform: translate(-50%, -2px);
       }
       #overlay {
         position: fixed;
@@ -303,7 +308,10 @@
       <p>Your Score: <span id="finalScore">0</span></p>
       <button id="restartBtn">Play Again</button>
     </div>
-    <a class="home-link" href="index.html">返回博客首页</a>
+    <div class="home-links">
+      <a class="home-link" href="indexGames.html">返回游戏大厅</a>
+      <a class="home-link" href="index.html">返回博客首页</a>
+    </div>
 
     <script>
       const canvas = document.getElementById('gameCanvas')
