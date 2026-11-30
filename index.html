@@ -372,13 +372,17 @@
         color: var(--muted);
         font-size: 0.78rem;
       }
+      html.wallpaper-open {
+        overflow: hidden;
+        padding-right: var(--wallpaper-gap, 0px);
+      }
       .wallpaper-modal[hidden] {
         display: none;
       }
       .wallpaper-modal {
         position: fixed;
         inset: 0;
-        z-index: 10;
+        z-index: 100;
         display: grid;
         place-items: center;
         padding: 24px;
@@ -1048,8 +1052,22 @@
           .padStart(2, '0')}-${day.toString().padStart(2, '0')}`
       }
 
+      function setWallpaperScrollLock(locked) {
+        const root = document.documentElement
+        if (locked) {
+          if (root.classList.contains('wallpaper-open')) return
+          const gap = window.innerWidth - root.clientWidth
+          root.style.setProperty('--wallpaper-gap', `${Math.max(gap, 0)}px`)
+          root.classList.add('wallpaper-open')
+          return
+        }
+        root.classList.remove('wallpaper-open')
+        root.style.removeProperty('--wallpaper-gap')
+      }
+
       function showWallpaper(options = {}) {
         wallpaperPreviousFocus = document.activeElement
+        setWallpaperScrollLock(true)
         wallpaperModal.hidden = false
         wallpaperImage.hidden = true
         wallpaperDownload.disabled = true
@@ -1064,8 +1082,11 @@
       }
 
       function closeWallpaper() {
-        if (document.fullscreenElement) document.exitFullscreen()
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {})
+        }
         wallpaperModal.hidden = true
+        setWallpaperScrollLock(false)
         wallpaperImage.removeAttribute('src')
         clearInterval(wallpaperClockTimer)
         clearTimeout(wallpaperTopTimer)
