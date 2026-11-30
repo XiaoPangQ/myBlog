@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、盐线行动、小王子星球、鹈鹕骑车，投一币，开一局。" />
+      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、Radius Raid、盐线行动、Space Huggers、Server Survival、小王子星球、鹈鹕骑车，九台街机，投一币开一局。" />
     <title>ZINX ARCADE · 游戏大厅</title>
     <meta name="theme-color" content="#0b0e1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -406,6 +406,21 @@
         --art-a: #b45309;
         --art-b: #713f12;
       }
+      .raid-card {
+        --accent: var(--cyan);
+        --art-a: #0e7490;
+        --art-b: #082f49;
+      }
+      .huggers-card {
+        --accent: var(--amber);
+        --art-a: #4d7c0f;
+        --art-b: #14532d;
+      }
+      .cloud-card {
+        --accent: var(--violet);
+        --art-a: #0369a1;
+        --art-b: #1e1b4b;
+      }
       .saltline-card {
         --accent: var(--magenta);
         --art-a: #9a3412;
@@ -532,7 +547,7 @@
       <header class="screen">
         <p class="kicker">ZINX ARCADE EST.2026</p>
         <h1>游戏大厅</h1>
-        <p class="sub">六台街机已通电 · 投一币，学累了就开一局</p>
+        <p class="sub">九台街机已通电 · 投一币，学累了就开一局</p>
         <p class="press-start">PRESS START<span class="cursor">▮</span></p>
       </header>
 
@@ -541,6 +556,9 @@
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
           <span>★ <b>盐线行动</b> 已上架</span>
+          <span>★ <b>Radius Raid</b> 已上架</span>
+          <span>★ <b>Space Huggers</b> 已上架</span>
+          <span>★ <b>Server Survival</b> 已上架</span>
           <span>★ <b>2048</b> 已上架</span>
           <span>★ <b>小王子星球</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
@@ -548,6 +566,9 @@
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
           <span>★ <b>盐线行动</b> 已上架</span>
+          <span>★ <b>Radius Raid</b> 已上架</span>
+          <span>★ <b>Space Huggers</b> 已上架</span>
+          <span>★ <b>Server Survival</b> 已上架</span>
           <span>★ <b>2048</b> 已上架</span>
           <span>★ <b>小王子星球</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
@@ -618,6 +639,25 @@
               </div>
             </div>
           </a>
+          <a class="cabinet raid-card" href="radiusRaid.html">
+            <div class="crt">
+              <span class="game-emoji">🚀</span>
+              <span class="game-en">RAID</span>
+            </div>
+            <div class="panel-info">
+              <h3>Radius Raid</h3>
+              <p class="desc">
+                太空里的双摇杆射击：十几种敌人轮番压上来，五种道具随时翻盘，死了立刻再来一局。整套游戏连同音效压在一个 47KB 的单文件里。
+              </p>
+              <div class="tags">
+                <span>双摇杆射击</span><span>街机</span><span>单文件</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★★</span>
+              </div>
+            </div>
+          </a>
           <a class="cabinet saltline-card" href="saltlineGame.html">
             <div class="crt">
               <span class="game-emoji">🎯</span>
@@ -630,6 +670,44 @@
               </p>
               <div class="tags">
                 <span>3D FPS</span><span>单文件</span><span>键鼠操作</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★★</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet huggers-card" href="spacehuggers/index.html">
+            <div class="crt">
+              <span class="game-emoji">🧗</span>
+              <span class="game-en">HUGGERS</span>
+            </div>
+            <div class="panel-info">
+              <h3>Space Huggers</h3>
+              <p class="desc">
+                跑打型 roguelike 平台跳跃，地形能直接轰穿，每局随机生成。一局几分钟，死了重开，适合两节课之间。
+              </p>
+              <div class="tags">
+                <span>平台跳跃</span><span>roguelike</span><span>可破坏地形</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★☆</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet cloud-card" href="server-survival/index.html">
+            <div class="crt">
+              <span class="game-emoji">🖥️</span>
+              <span class="game-en">CLOUD</span>
+            </div>
+            <div class="panel-info">
+              <h3>Server Survival</h3>
+              <p class="desc">
+                用塔防讲云架构：加负载均衡、开缓存、配自动扩容，扛住一波接一波的流量。二十五关战役，内置中文，玩完真能学到东西。
+              </p>
+              <div class="tags">
+                <span>3D 塔防</span><span>策略</span><span>真能学到</span>
               </div>
               <div class="insert">
                 <span>▸ 投币开始</span>
