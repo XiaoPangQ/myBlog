@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Zinx 街机厅：贪吃蛇、冒险岛大冒险、鹈鹕骑车，投一币，开一局。" />
+      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、打砖块、2048、鹈鹕骑车，投一币，开一局。" />
     <title>ZINX ARCADE · 游戏大厅</title>
     <meta name="theme-color" content="#0b0e1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -272,10 +272,11 @@
       }
       .cabinets {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(6, 1fr);
         gap: 16px;
       }
       .cabinet {
+        grid-column: span 2;
         display: flex;
         flex-direction: column;
         border: 1px solid var(--panel-edge);
@@ -395,10 +396,26 @@
         --art-a: #0f766e;
         --art-b: #134e4a;
       }
-      .jump-card {
+      .tetris-card {
+        --accent: var(--violet);
+        --art-a: #5b21b6;
+        --art-b: #1e1b4b;
+      }
+      .breakout-card {
         --accent: var(--magenta);
-        --art-a: #c2410c;
-        --art-b: #86198f;
+        --art-a: #9d174d;
+        --art-b: #7c2d12;
+      }
+      .merge-card {
+        --accent: var(--amber);
+        --art-a: #b45309;
+        --art-b: #713f12;
+      }
+      .cabinets > :nth-child(4) {
+        grid-column: 2 / span 2;
+      }
+      .cabinets > :nth-child(5) {
+        grid-column: 4 / span 2;
       }
       .ride-card {
         --accent: var(--violet);
@@ -421,6 +438,16 @@
         font-size: 0.5rem;
         letter-spacing: 0.14em;
         color: var(--amber);
+      }
+      @media (max-width: 1040px) {
+        .cabinets {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .cabinet,
+        .cabinets > :nth-child(4),
+        .cabinets > :nth-child(5) {
+          grid-column: auto;
+        }
       }
       @media (max-width: 860px) {
         .cabinets {
@@ -508,18 +535,22 @@
       <header class="screen">
         <p class="kicker">ZINX ARCADE EST.2026</p>
         <h1>游戏大厅</h1>
-        <p class="sub">三台街机已通电 · 投一币，学累了就开一局</p>
+        <p class="sub">五台街机已通电 · 投一币，学累了就开一局</p>
         <p class="press-start">PRESS START<span class="cursor">▮</span></p>
       </header>
 
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
           <span>★ <b>贪吃蛇</b> 已上架</span>
-          <span>★ <b>冒险岛大冒险</b> 已上架</span>
+          <span>★ <b>俄罗斯方块</b> 已上架</span>
+          <span>★ <b>打砖块</b> 已上架</span>
+          <span>★ <b>2048</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
           <span>★ <b>贪吃蛇</b> 已上架</span>
-          <span>★ <b>冒险岛大冒险</b> 已上架</span>
+          <span>★ <b>俄罗斯方块</b> 已上架</span>
+          <span>★ <b>打砖块</b> 已上架</span>
+          <span>★ <b>2048</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
         </div>
@@ -550,18 +581,56 @@
               </div>
             </div>
           </a>
-          <a class="cabinet jump-card" href="jumpGame.html">
+          <a class="cabinet tetris-card" href="tetrisGame.html">
             <div class="crt">
-              <span class="game-emoji">🏝️</span>
-              <span class="game-en">ISLAND</span>
+              <span class="game-emoji">🟪</span>
+              <span class="game-en">TETRIS</span>
             </div>
             <div class="panel-info">
-              <h3>冒险岛大冒险</h3>
+              <h3>俄罗斯方块</h3>
               <p class="desc">
-                跳跃闯关小游戏，躲避障碍、收集道具，一路向前看你能跑多远。
+                七种方块接连落下，旋转、落底、消行，每消十行就快一档。一次消掉四行拿最高倍率，看你能撑到第几级。
               </p>
               <div class="tags">
-                <span>平台跳跃</span><span>闯关</span><span>手速挑战</span>
+                <span>经典街机</span><span>消行</span><span>无限模式</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★★</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet breakout-card" href="breakoutGame.html">
+            <div class="crt">
+              <span class="game-emoji">🧱</span>
+              <span class="game-en">BREAKOUT</span>
+            </div>
+            <div class="panel-info">
+              <h3>打砖块</h3>
+              <p class="desc">
+                挡板接住弹球，把整面砖墙一块块打穿。砖块会掉落多球分裂、挡板加长、球速减慢和额外生命四种道具。
+              </p>
+              <div class="tags">
+                <span>反弹物理</span><span>道具</span><span>关卡推进</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★☆</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet merge-card" href="merge2048.html">
+            <div class="crt">
+              <span class="game-emoji">🔢</span>
+              <span class="game-en">MERGE</span>
+            </div>
+            <div class="panel-info">
+              <h3>2048</h3>
+              <p class="desc">
+                滑动合并相同数字，从 2 一路拼到 2048。走错一步能撤销，但只退一步，剩下全靠规划。
+              </p>
+              <div class="tags">
+                <span>数字策略</span><span>滑动手势</span><span>耐玩</span>
               </div>
               <div class="insert">
                 <span>▸ 投币开始</span>

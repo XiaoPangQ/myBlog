@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="2048：滑动合并数字方块，冲击 2048，支持撤销一步与本地最高分记录。" />
+    <title>ZINX ARCADE · 2048</title>
+    <meta name="theme-color" content="#0b0e1a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0e1a;
+        --panel: #141a30;
+        --panel-edge: #232c4e;
+        --text: #e4e9f6;
+        --muted: #8d99bd;
+        --cyan: #2fe0d0;
+        --magenta: #ff5da2;
+        --amber: #ffc94d;
+        --violet: #8f7bff;
+        --pixel: 'Press Start 2P', 'Courier New', monospace;
+        --body: 'Avenir Next', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        --gap: 10px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        padding: 18px 16px 30px;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 50% 0%, #16214a 0%, transparent 60%),
+          var(--bg);
+        font-family: var(--body);
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: manipulation;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        max-width: 468px;
+        margin-bottom: 14px;
+      }
+      .bar a {
+        display: inline-flex;
+        align-items: center;
+        height: 32px;
+        padding: 0 14px;
+        border: 1px solid var(--panel-edge);
+        border-radius: 9px;
+        color: var(--text);
+        background: var(--panel);
+        font-size: 0.78rem;
+        text-decoration: none;
+        transition:
+          color 160ms ease,
+          border-color 160ms ease,
+          transform 160ms ease;
+      }
+      .bar a:hover {
+        color: var(--cyan);
+        border-color: var(--cyan);
+        transform: translateY(-2px);
+      }
+      .bar .brand {
+        color: var(--amber);
+        font-family: var(--pixel);
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+      }
+      .hud {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+        max-width: 468px;
+        margin-bottom: 12px;
+      }
+      .stat {
+        flex: 1;
+        padding: 10px 14px;
+        border: 1px solid var(--panel-edge);
+        border-radius: 12px;
+        background: var(--panel);
+      }
+      .stat .k {
+        color: var(--muted);
+        font-family: var(--pixel);
+        font-size: 0.46rem;
+        letter-spacing: 0.14em;
+      }
+      .stat .v {
+        margin-top: 6px;
+        font-family: var(--pixel);
+        font-size: 0.86rem;
+      }
+      .stat .v.cyan {
+        color: var(--cyan);
+      }
+      .stat .v.amber {
+        color: var(--amber);
+      }
+      .board {
+        position: relative;
+        width: min(468px, 88vw);
+        aspect-ratio: 1;
+        padding: var(--gap);
+        border: 1px solid var(--panel-edge);
+        border-radius: 16px;
+        background: #0d1428;
+        box-shadow:
+          0 0 0 6px var(--panel),
+          0 20px 46px rgb(0 0 0 / 55%);
+      }
+      .cells {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: var(--gap);
+        width: 100%;
+        height: 100%;
+      }
+      .cell {
+        border-radius: 8px;
+        background: rgb(35 44 78 / 55%);
+      }
+      .tiles {
+        position: absolute;
+        inset: var(--gap);
+        pointer-events: none;
+      }
+      .tile {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--cell, 0);
+        height: var(--cell, 0);
+        border-radius: 8px;
+        background: #2a3356;
+        color: #e4e9f6;
+        font-family: var(--pixel);
+        font-size: calc(var(--cell, 60px) * 0.34);
+        line-height: 1;
+        transform: translate(
+          calc((var(--cell, 0px) + var(--gap)) * var(--c, 0)),
+          calc((var(--cell, 0px) + var(--gap)) * var(--r, 0))
+        );
+        transition: transform 110ms ease-in-out;
+        will-change: transform;
+      }
+      .tile[data-v='2'] {
+        background: #2a3356;
+      }
+      .tile[data-v='4'] {
+        background: #373f6b;
+      }
+      .tile[data-v='8'] {
+        background: #c2662c;
+      }
+      .tile[data-v='16'] {
+        background: #e0752f;
+      }
+      .tile[data-v='32'] {
+        background: #e04b7c;
+      }
+      .tile[data-v='64'] {
+        background: #ff5da2;
+      }
+      .tile[data-v='128'] {
+        background: #d8a72c;
+        color: #10131f;
+      }
+      .tile[data-v='256'] {
+        background: #ffc94d;
+        color: #10131f;
+      }
+      .tile[data-v='512'] {
+        background: #2fe0d0;
+        color: #10131f;
+      }
+      .tile[data-v='1024'] {
+        background: #4f8dff;
+        color: #0a1024;
+      }
+      .tile[data-v='2048'] {
+        background: #8f7bff;
+        color: #0a1024;
+        box-shadow: 0 0 26px rgb(143 123 255 / 70%);
+      }
+      .tile.huge {
+        background: #ff7bd0;
+        color: #0a1024;
+      }
+      .tile.pop {
+        animation: tilePop 180ms ease;
+      }
+      @keyframes tilePop {
+        0% {
+          filter: brightness(1.9);
+        }
+        100% {
+          filter: brightness(1);
+        }
+      }
+      .tile.spawn {
+        animation: tileSpawn 150ms ease;
+      }
+      @keyframes tileSpawn {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+        max-width: 468px;
+        margin-top: 16px;
+      }
+      .actions button {
+        flex: 1;
+        height: 44px;
+        border: 1px solid var(--panel-edge);
+        border-radius: 11px;
+        color: var(--text);
+        background: var(--panel);
+        font-family: inherit;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition:
+          color 160ms ease,
+          border-color 160ms ease,
+          transform 160ms ease;
+      }
+      .actions button:hover:not(:disabled) {
+        color: var(--cyan);
+        border-color: var(--cyan);
+        transform: translateY(-2px);
+      }
+      .actions button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .tip {
+        width: 100%;
+        max-width: 468px;
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 0.74rem;
+        line-height: 1.9;
+      }
+      .tip kbd {
+        display: inline-block;
+        min-width: 18px;
+        padding: 1px 5px;
+        border: 1px solid var(--panel-edge);
+        border-radius: 4px;
+        background: #0d1428;
+        font-family: inherit;
+        font-size: 0.72rem;
+        text-align: center;
+      }
+      .banner {
+        position: absolute;
+        inset: var(--gap);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border-radius: 10px;
+        background: rgb(11 14 26 / 88%);
+        backdrop-filter: blur(3px);
+        text-align: center;
+      }
+      .banner[hidden] {
+        display: none;
+      }
+      .banner h2 {
+        font-family: var(--pixel);
+        font-size: 0.86rem;
+        letter-spacing: 0.1em;
+      }
+      .banner h2.win {
+        color: var(--amber);
+      }
+      .banner h2.lose {
+        color: var(--magenta);
+      }
+      .banner p {
+        color: var(--muted);
+        font-size: 0.8rem;
+        line-height: 1.8;
+      }
+      .banner button {
+        padding: 11px 24px;
+        border: 0;
+        border-radius: 10px;
+        color: #08111f;
+        background: var(--cyan);
+        font-family: var(--pixel);
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+      }
+      @media (max-width: 520px) {
+        .tip {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <a href="indexGames.html">← 返回大厅</a>
+      <span class="brand">2048</span>
+    </div>
+
+    <div class="hud">
+      <div class="stat">
+        <div class="k">SCORE</div>
+        <div class="v cyan" id="score">0</div>
+      </div>
+      <div class="stat">
+        <div class="k">BEST</div>
+        <div class="v amber" id="best">0</div>
+      </div>
+    </div>
+
+    <div class="board" id="board">
+      <div class="cells">
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+        <div class="cell"></div>
+      </div>
+      <div class="tiles" id="tiles"></div>
+      <div class="banner" id="banner" hidden>
+        <h2 id="bannerTitle"></h2>
+        <p id="bannerText"></p>
+        <button type="button" id="bannerBtn">再来一局</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="undoBtn" disabled>撤销一步</button>
+      <button type="button" id="newBtn">重新开始</button>
+    </div>
+
+    <p class="tip">
+      <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> 或
+      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 滑动方块<br />
+      手机上直接手指滑动 · 相同数字相撞会合并翻倍 · 撤销只能退一步
+    </p>
+
+    <script>
+      ;(function () {
+        const SIZE = 4
+        const tilesLayer = document.getElementById('tiles')
+        const boardEl = document.getElementById('board')
+        const scoreEl = document.getElementById('score')
+        const bestEl = document.getElementById('best')
+        const undoBtn = document.getElementById('undoBtn')
+        const newBtn = document.getElementById('newBtn')
+        const banner = document.getElementById('banner')
+        const bannerTitle = document.getElementById('bannerTitle')
+        const bannerText = document.getElementById('bannerText')
+        const bannerBtn = document.getElementById('bannerBtn')
+
+        let board = []
+        let score = 0
+        let best = 0
+        let uid = 0
+        let snapshot = null
+        let over = false
+        let won = false
+        let keepPlaying = false
+        let busy = false
+
+        try {
+          best = Number(localStorage.getItem('game2048-best') || 0) || 0
+        } catch (error) {}
+
+        function layout() {
+          const style = getComputedStyle(document.documentElement)
+          const gap = parseFloat(style.getPropertyValue('--gap')) || 10
+          const width = tilesLayer.clientWidth
+          const cell = (width - gap * 3) / 4
+          tilesLayer.style.setProperty('--cell', cell + 'px')
+        }
+
+        function emptyBoard() {
+          return Array.from({ length: SIZE }, () =>
+            Array.from({ length: SIZE }, () => null),
+          )
+        }
+
+        function makeTile(r, c, value) {
+          return {
+            id: ++uid,
+            r: r,
+            c: c,
+            value: value,
+            mergedThisTurn: false,
+            dead: false,
+            el: null,
+          }
+        }
+
+        function freeSpots() {
+          const spots = []
+          for (let r = 0; r < SIZE; r++) {
+            for (let c = 0; c < SIZE; c++) {
+              if (!board[r][c]) spots.push([r, c])
+            }
+          }
+          return spots
+        }
+
+        function spawn() {
+          const spots = freeSpots()
+          if (!spots.length) return null
+          const pick = spots[Math.floor(Math.random() * spots.length)]
+          const value = Math.random() < 0.9 ? 2 : 4
+          const tile = makeTile(pick[0], pick[1], value)
+          board[pick[0]][pick[1]] = tile
+          return tile
+        }
+
+        function mount(tile, animate) {
+          const el = document.createElement('div')
+          el.className = tile.value > 2048 ? 'tile huge' : 'tile'
+          if (animate) el.classList.add('spawn')
+          el.dataset.v = String(tile.value)
+          el.textContent = String(tile.value)
+          el.style.setProperty('--r', tile.r)
+          el.style.setProperty('--c', tile.c)
+          tile.el = el
+          tilesLayer.appendChild(el)
+        }
+
+        function paint(tile) {
+          if (!tile.el) return
+          tile.el.className = tile.value > 2048 ? 'tile huge' : 'tile'
+          tile.el.dataset.v = String(tile.value)
+          tile.el.textContent = String(tile.value)
+          tile.el.style.setProperty('--r', tile.r)
+          tile.el.style.setProperty('--c', tile.c)
+        }
+
+        function updateHud() {
+          scoreEl.textContent = score
+          if (score > best) {
+            best = score
+            bestEl.textContent = best
+            try {
+              localStorage.setItem('game2048-best', String(best))
+            } catch (error) {}
+          }
+        }
+
+        function snapshotState() {
+          const cells = []
+          for (let r = 0; r < SIZE; r++) {
+            for (let c = 0; c < SIZE; c++) {
+              const t = board[r][c]
+              cells.push(t ? t.value : 0)
+            }
+          }
+          return { cells: cells, score: score }
+        }
+
+        function restore(state) {
+          board = emptyBoard()
+          let i = 0
+          uid = 0
+          tilesLayer.innerHTML = ''
+          for (let r = 0; r < SIZE; r++) {
+            for (let c = 0; c < SIZE; c++) {
+              const v = state.cells[i++]
+              if (v) {
+                const t = makeTile(r, c, v)
+                board[r][c] = t
+                mount(t, false)
+              }
+            }
+          }
+          score = state.score
+          over = false
+          busy = false
+          banner.hidden = true
+          updateHud()
+        }
+
+        function canMove() {
+          for (let r = 0; r < SIZE; r++) {
+            for (let c = 0; c < SIZE; c++) {
+              const t = board[r][c]
+              if (!t) return true
+              if (c + 1 < SIZE && board[r][c + 1] && board[r][c + 1].value === t.value)
+                return true
+              if (r + 1 < SIZE && board[r + 1][c] && board[r + 1][c].value === t.value)
+                return true
+            }
+          }
+          return false
+        }
+
+        function move(dx, dy) {
+          if (busy) return
+          if (!banner.hidden) return
+
+          const order = [0, 1, 2, 3]
+          const rowOrder = dy > 0 ? order.slice().reverse() : order
+          const colOrder = dx > 0 ? order.slice().reverse() : order
+
+          for (let r = 0; r < SIZE; r++) {
+            for (let c = 0; c < SIZE; c++) {
+              const t = board[r][c]
+              if (t) {
+                t.mergedThisTurn = false
+                t.dead = false
+              }
+            }
+          }
+
+          const before = snapshotState()
+          const dying = []
+          let moved = false
+          let gained = 0
+          let reached2048 = false
+
+          for (const r of rowOrder) {
+            for (const c of colOrder) {
+              const tile = board[r][c]
+              if (!tile) continue
+
+              let nr = r
+              let nc = c
+              let mergedInto = null
+
+              while (true) {
+                const tr = nr + dy
+                const tc = nc + dx
+                if (tr < 0 || tr >= SIZE || tc < 0 || tc >= SIZE) break
+                const target = board[tr][tc]
+                if (!target) {
+                  nr = tr
+                  nc = tc
+                  continue
+                }
+                if (target.value === tile.value && !target.mergedThisTurn) {
+                  mergedInto = target
+                  nr = tr
+                  nc = tc
+                }
+                break
+              }
+
+              if (mergedInto) {
+                board[r][c] = null
+                if (board[nr] && board[nr][nc] === tile) board[nr][nc] = null
+                mergedInto.value *= 2
+                mergedInto.mergedThisTurn = true
+                gained += mergedInto.value
+                if (mergedInto.value >= 2048) reached2048 = true
+                tile.dead = true
+                tile.r = nr
+                tile.c = nc
+                dying.push(tile)
+                moved = true
+              } else if (nr !== r || nc !== c) {
+                board[r][c] = null
+                board[nr][nc] = tile
+                tile.r = nr
+                tile.c = nc
+                moved = true
+              }
+            }
+          }
+
+          if (!moved) return
+
+          busy = true
+          snapshot = before
+          undoBtn.disabled = false
+          score += gained
+          updateHud()
+
+          const alive = []
+          for (let r = 0; r < SIZE; r++) {
+            for (let c = 0; c < SIZE; c++) {
+              const t = board[r][c]
+              if (t) alive.push(t)
+            }
+          }
+
+          for (const t of alive) {
+            if (t.el) {
+              t.el.style.setProperty('--r', t.r)
+              t.el.style.setProperty('--c', t.c)
+            }
+          }
+          for (const t of dying) {
+            if (t.el) {
+              t.el.style.setProperty('--r', t.r)
+              t.el.style.setProperty('--c', t.c)
+            }
+          }
+
+          setTimeout(() => {
+            for (const t of dying) {
+              if (t.el) t.el.remove()
+            }
+            for (const t of alive) {
+              if (t.mergedThisTurn) {
+                if (t.el) {
+                  t.el.className = t.value > 2048 ? 'tile huge pop' : 'tile pop'
+                  t.el.dataset.v = String(t.value)
+                  t.el.textContent = String(t.value)
+                  setTimeout(() => {
+                    if (t.el) t.el.classList.remove('pop')
+                  }, 200)
+                }
+              }
+            }
+
+            const added = spawn()
+            if (added) mount(added, true)
+
+            busy = false
+
+            if (reached2048 && !won) {
+              won = true
+            }
+
+            if (won && !keepPlaying) {
+              showBanner('win', 'YOU WIN!', '拼出了 2048 方块', '继续挑战')
+              return
+            }
+            if (!canMove()) {
+              over = true
+              showBanner('lose', 'GAME OVER', '本局得分 ' + score, '再来一局')
+            }
+          }, 120)
+        }
+
+        function showBanner(kind, title, text, btn) {
+          bannerTitle.textContent = title
+          bannerTitle.className = kind
+          bannerText.textContent = text
+          bannerBtn.textContent = btn
+          banner.hidden = false
+        }
+
+        function newGame() {
+          board = emptyBoard()
+          score = 0
+          uid = 0
+          snapshot = null
+          over = false
+          won = false
+          keepPlaying = false
+          busy = false
+          undoBtn.disabled = true
+          banner.hidden = true
+          tilesLayer.innerHTML = ''
+          layout()
+          const a = spawn()
+          if (a) mount(a, true)
+          const b = spawn()
+          if (b) mount(b, true)
+          updateHud()
+        }
+
+        const KEYS = {
+          ArrowLeft: [-1, 0],
+          ArrowRight: [1, 0],
+          ArrowUp: [0, -1],
+          ArrowDown: [0, 1],
+          a: [-1, 0],
+          d: [1, 0],
+          w: [0, -1],
+          s: [0, 1],
+          h: [-1, 0],
+          l: [1, 0],
+          k: [0, -1],
+          j: [0, 1],
+        }
+
+        document.addEventListener('keydown', (event) => {
+          const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
+          if (key === 'z') {
+            event.preventDefault()
+            if (snapshot) {
+              const s = snapshot
+              snapshot = null
+              undoBtn.disabled = true
+              restore(s)
+            }
+            return
+          }
+          const vec = KEYS[key]
+          if (!vec) return
+          event.preventDefault()
+          move(vec[0], vec[1])
+        })
+
+        let touchStart = null
+        document.addEventListener(
+          'touchstart',
+          (event) => {
+            if (!event.touches.length) return
+            touchStart = {
+              x: event.touches[0].clientX,
+              y: event.touches[0].clientY,
+            }
+          },
+          { passive: true },
+        )
+        document.addEventListener(
+          'touchend',
+          (event) => {
+            if (!touchStart || !event.changedTouches.length) return
+            const dx = event.changedTouches[0].clientX - touchStart.x
+            const dy = event.changedTouches[0].clientY - touchStart.y
+            touchStart = null
+            if (Math.abs(dx) < 22 && Math.abs(dy) < 22) return
+            if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 1 : -1, 0)
+            else move(0, dy > 0 ? 1 : -1)
+          },
+          { passive: true },
+        )
+
+        undoBtn.addEventListener('click', () => {
+          if (!snapshot) return
+          const s = snapshot
+          snapshot = null
+          undoBtn.disabled = true
+          restore(s)
+        })
+
+        newBtn.addEventListener('click', newGame)
+
+        bannerBtn.addEventListener('click', () => {
+          if (won && !keepPlaying) {
+            keepPlaying = true
+            banner.hidden = true
+          } else {
+            newGame()
+          }
+        })
+
+        window.addEventListener('resize', layout)
+
+        bestEl.textContent = best
+        newGame()
+      })()
+    </script>
+  </body>
+</html>

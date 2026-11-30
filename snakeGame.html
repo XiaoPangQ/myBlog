@@ -33,6 +33,27 @@
         color: #4ade80;
         text-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
       }
+      .back-link {
+        position: fixed;
+        top: 18px;
+        left: 18px;
+        padding: 8px 14px;
+        border: 1px solid rgb(255 255 255 / 16%);
+        border-radius: 9px;
+        color: #cfe3d7;
+        background: rgb(255 255 255 / 6%);
+        font-size: 0.8rem;
+        text-decoration: none;
+        transition:
+          color 160ms ease,
+          border-color 160ms ease;
+      }
+      .back-link:hover,
+      .back-link:focus-visible {
+        color: #4ade80;
+        border-color: #4ade80;
+        outline: none;
+      }
       .score-board {
         display: flex;
         gap: 30px;
@@ -250,6 +271,7 @@
     </style>
   </head>
   <body>
+    <a class="back-link" href="indexGames.html">← 返回大厅</a>
     <h1>🐍 Snake Game</h1>
     <div class="score-board">
       <div class="score-item">Score: <span id="score">0</span></div>
