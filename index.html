@@ -363,6 +363,111 @@
       .card.wide:hover {
         box-shadow: 7px 7px 0 var(--shadow-wide);
       }
+      .card-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .card-count {
+        color: var(--muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+      }
+      .card.wide .card-count {
+        color: var(--wide-muted);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        margin-bottom: 64px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--line);
+      }
+      .stat {
+        padding: 18px 20px 20px;
+        background: var(--paper);
+      }
+      .stat-num {
+        display: block;
+        color: var(--green);
+        font-family: var(--serif);
+        font-size: 1.85rem;
+        line-height: 1.15;
+      }
+      .stat-label {
+        color: var(--muted);
+        font-size: 0.73rem;
+        letter-spacing: 0.08em;
+      }
+      .recent {
+        margin-top: 72px;
+      }
+      .recent-list {
+        list-style: none;
+        border-top: 1px solid var(--line);
+      }
+      .recent-list li {
+        border-bottom: 1px solid var(--line);
+      }
+      .recent-list a {
+        display: grid;
+        grid-template-columns: 40px 92px minmax(0, 1fr) 22px;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 6px;
+        text-decoration: none;
+        transition:
+          background-color 180ms ease,
+          padding 180ms ease;
+      }
+      .recent-list a:hover,
+      .recent-list a:focus-visible {
+        padding-left: 14px;
+        background: var(--surface);
+        outline: none;
+      }
+      .recent-idx {
+        color: var(--orange);
+        font-family: var(--serif);
+        font-size: 0.95rem;
+      }
+      .recent-cat {
+        justify-self: start;
+        padding: 1px 8px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        white-space: nowrap;
+      }
+      .recent-name {
+        overflow: hidden;
+        font-family: var(--serif);
+        font-size: 1rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .recent-go {
+        color: var(--green);
+        text-align: right;
+        transition: transform 180ms ease;
+      }
+      .recent-list a:hover .recent-go {
+        transform: translate(2px, -2px);
+      }
+      html.js .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 620ms ease,
+          transform 620ms ease;
+      }
+      html.js .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
       footer {
         display: flex;
         justify-content: space-between;
@@ -730,6 +835,31 @@
         .card.wide {
           grid-column: span 1;
         }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+          margin-bottom: 44px;
+        }
+        .stat {
+          padding: 14px 16px 16px;
+        }
+        .stat-num {
+          font-size: 1.45rem;
+        }
+        .recent {
+          margin-top: 52px;
+        }
+        .recent-list a {
+          grid-template-columns: auto minmax(0, 1fr) 18px;
+          gap: 12px;
+          padding: 14px 4px;
+        }
+        .recent-list a:hover,
+        .recent-list a:focus-visible {
+          padding-left: 8px;
+        }
+        .recent-idx {
+          display: none;
+        }
         footer {
           display: block;
         }
@@ -799,6 +929,7 @@
             theme = 'dark'
         } catch (error) {}
         document.documentElement.dataset.theme = theme
+        document.documentElement.classList.add('js')
       })()
     </script>
   </head>
@@ -837,6 +968,24 @@
         </div>
         <p class="intro-note">“学会一个概念，最好把它变成一次可复现的实践。”</p>
       </section>
+      <section class="stats reveal" aria-label="站内概况">
+        <div class="stat">
+          <span class="stat-num">46+</span>
+          <span class="stat-label">篇笔记</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">04</span>
+          <span class="stat-label">个分类</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">06</span>
+          <span class="stat-label">个专题</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">2026.09</span>
+          <span class="stat-label">最近更新</span>
+        </div>
+      </section>
       <section aria-labelledby="topics-title">
         <div class="section-head">
           <h2 id="topics-title">我的知识库</h2>
@@ -846,7 +995,7 @@
           <a class="card wide" href="indexLearning.html"
             ><div class="card-top">
               <span class="card-index">01 / Library</span
-              ><span class="card-arrow">↗</span>
+              ><span class="card-meta"><span class="card-count">20 篇</span><span class="card-arrow">↗</span></span>
             </div>
             <div>
               <h3>技术学习笔记</h3>
@@ -860,7 +1009,7 @@
           <a class="card" href="indexInterview.html">
             <div class="card-top">
               <span class="card-index">02 / Interview Summary</span
-              ><span class="card-arrow">↗</span>
+              ><span class="card-meta"><span class="card-count">13 篇</span><span class="card-arrow">↗</span></span>
             </div>
             <div>
               <h3>面试题总结</h3>
@@ -871,7 +1020,7 @@
           <a class="card" href="indexMyTool.html">
             <div class="card-top">
               <span class="card-index">03 / My Toolbox</span
-              ><span class="card-arrow">↗</span>
+              ><span class="card-meta"><span class="card-count">导航站</span><span class="card-arrow">↗</span></span>
             </div>
             <div>
               <h3>我的工具箱</h3>
@@ -884,7 +1033,7 @@
           <a class="card" href="indexCourse.html">
             <div class="card-top">
               <span class="card-index">04 / Tutorial</span
-              ><span class="card-arrow">↗</span>
+              ><span class="card-meta"><span class="card-count">8 篇</span><span class="card-arrow">↗</span></span>
             </div>
             <div>
               <h3>教程 / 实操指南</h3>
@@ -895,7 +1044,7 @@
           <a class="card" href="indexJobRequirements.html">
             <div class="card-top">
               <span class="card-index">05 / Job Requirements</span
-              ><span class="card-arrow">↗</span>
+              ><span class="card-meta"><span class="card-count">路线图</span><span class="card-arrow">↗</span></span>
             </div>
             <div>
               <h3>岗位要求 / 学习路线</h3>
@@ -906,7 +1055,7 @@
           <a class="card" href="indexRandomNotes.html">
             <div class="card-top">
               <span class="card-index">06 / Random Notes</span
-              ><span class="card-arrow">↗</span>
+              ><span class="card-meta"><span class="card-count">5 篇</span><span class="card-arrow">↗</span></span>
             </div>
             <div>
               <h3>随手记</h3>
@@ -916,9 +1065,65 @@
           </a>
         </div>
       </section>
+      <section class="recent reveal" aria-labelledby="recent-title">
+        <div class="section-head">
+          <h2 id="recent-title">最近更新</h2>
+          <span>从 46 篇笔记里挑了几篇 · 按主题轮换</span>
+        </div>
+        <ul class="recent-list">
+          <li>
+            <a href="learning/learningPython.html">
+              <span class="recent-idx">01</span>
+              <span class="recent-cat">学习笔记</span>
+              <span class="recent-name">Python 从入门到精通 · 学习笔记</span>
+              <span class="recent-go">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="interview/interviewPythonDevelopment.html">
+              <span class="recent-idx">02</span>
+              <span class="recent-cat">面试总结</span>
+              <span class="recent-name">Python 面试题总结 · 高频考点速记</span>
+              <span class="recent-go">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="course/learningDockerNextjs.html">
+              <span class="recent-idx">03</span>
+              <span class="recent-cat">教程</span>
+              <span class="recent-name">Docker 部署 Next.js + Prisma + PostgreSQL 实战指南</span>
+              <span class="recent-go">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="learning/learningLinuxCommand.html">
+              <span class="recent-idx">04</span>
+              <span class="recent-cat">学习笔记</span>
+              <span class="recent-name">Linux 命令大全 · 全称速记版</span>
+              <span class="recent-go">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="randomNotes/photoshopLearning.html">
+              <span class="recent-idx">05</span>
+              <span class="recent-cat">随手记</span>
+              <span class="recent-name">Photoshop 从入门到精通 · 学习笔记</span>
+              <span class="recent-go">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="learning/learningVue.html">
+              <span class="recent-idx">06</span>
+              <span class="recent-cat">学习笔记</span>
+              <span class="recent-name">Vue 3 从入门到精通 · 学习笔记</span>
+              <span class="recent-go">↗</span>
+            </a>
+          </li>
+        </ul>
+      </section>
       <footer>
         <span>© 2026 Zinx Pang · Keep learning, keep building.</span
-        ><span>最后更新：2026 / 08</span>
+        ><span>最后更新：2026 / 09</span>
       </footer>
     </main>
     <div class="wallpaper-modal" hidden>
@@ -973,6 +1178,29 @@
       </section>
     </div>
     <script>
+      ;(function () {
+        var targets = document.querySelectorAll('.reveal')
+        if (!targets.length) return
+        if (!('IntersectionObserver' in window)) {
+          targets.forEach(function (el) {
+            el.classList.add('in')
+          })
+          return
+        }
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return
+              entry.target.classList.add('in')
+              observer.unobserve(entry.target)
+            })
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
+        )
+        targets.forEach(function (el) {
+          observer.observe(el)
+        })
+      })()
       const wallpaperApi = 'https://uapis.cn/api/v1/image/bing-daily'
       const wallpaperModal = document.querySelector('.wallpaper-modal')
       const wallpaperImage = document.querySelector('.wallpaper-image')
