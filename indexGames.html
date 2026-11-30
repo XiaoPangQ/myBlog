@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、打砖块、2048、鹈鹕骑车，投一币，开一局。" />
+      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、盐线行动、鹈鹕骑车，投一币，开一局。" />
     <title>ZINX ARCADE · 游戏大厅</title>
     <meta name="theme-color" content="#0b0e1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -401,15 +401,15 @@
         --art-a: #5b21b6;
         --art-b: #1e1b4b;
       }
-      .breakout-card {
-        --accent: var(--magenta);
-        --art-a: #9d174d;
-        --art-b: #7c2d12;
-      }
       .merge-card {
         --accent: var(--amber);
         --art-a: #b45309;
         --art-b: #713f12;
+      }
+      .saltline-card {
+        --accent: var(--magenta);
+        --art-a: #9a3412;
+        --art-b: #450a0a;
       }
       .cabinets > :nth-child(4) {
         grid-column: 2 / span 2;
@@ -543,13 +543,13 @@
         <div class="marquee-track">
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
-          <span>★ <b>打砖块</b> 已上架</span>
+          <span>★ <b>盐线行动</b> 已上架</span>
           <span>★ <b>2048</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
-          <span>★ <b>打砖块</b> 已上架</span>
+          <span>★ <b>盐线行动</b> 已上架</span>
           <span>★ <b>2048</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
@@ -600,25 +600,6 @@
               </div>
             </div>
           </a>
-          <a class="cabinet breakout-card" href="breakoutGame.html">
-            <div class="crt">
-              <span class="game-emoji">🧱</span>
-              <span class="game-en">BREAKOUT</span>
-            </div>
-            <div class="panel-info">
-              <h3>打砖块</h3>
-              <p class="desc">
-                挡板接住弹球，把整面砖墙一块块打穿。砖块会掉落多球分裂、挡板加长、球速减慢和额外生命四种道具。
-              </p>
-              <div class="tags">
-                <span>反弹物理</span><span>道具</span><span>关卡推进</span>
-              </div>
-              <div class="insert">
-                <span>▸ 投币开始</span>
-                <span class="stars">★★☆</span>
-              </div>
-            </div>
-          </a>
           <a class="cabinet merge-card" href="merge2048.html">
             <div class="crt">
               <span class="game-emoji">🔢</span>
@@ -631,6 +612,25 @@
               </p>
               <div class="tags">
                 <span>数字策略</span><span>滑动手势</span><span>耐玩</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★★</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet saltline-card" href="saltlineGame.html">
+            <div class="crt">
+              <span class="game-emoji">🎯</span>
+              <span class="game-en">SALTLINE</span>
+            </div>
+            <div class="panel-info">
+              <h3>盐线行动</h3>
+              <p class="desc">
+                雨夜集装箱港口的第一人称射击：潜入切断三处中继，一路顶住无人机和机器狗撤到船边。场景、贴图和音效全部由代码实时生成。
+              </p>
+              <div class="tags">
+                <span>3D FPS</span><span>单文件</span><span>键鼠操作</span>
               </div>
               <div class="insert">
                 <span>▸ 投币开始</span>
