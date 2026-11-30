@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、盐线行动、鹈鹕骑车，投一币，开一局。" />
+      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、盐线行动、小王子星球、鹈鹕骑车，投一币，开一局。" />
     <title>ZINX ARCADE · 游戏大厅</title>
     <meta name="theme-color" content="#0b0e1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -411,11 +411,10 @@
         --art-a: #9a3412;
         --art-b: #450a0a;
       }
-      .cabinets > :nth-child(4) {
-        grid-column: 2 / span 2;
-      }
-      .cabinets > :nth-child(5) {
-        grid-column: 4 / span 2;
+      .prince-card {
+        --accent: var(--cyan);
+        --art-a: #9d174d;
+        --art-b: #26134d;
       }
       .ride-card {
         --accent: var(--violet);
@@ -443,9 +442,7 @@
         .cabinets {
           grid-template-columns: repeat(2, 1fr);
         }
-        .cabinet,
-        .cabinets > :nth-child(4),
-        .cabinets > :nth-child(5) {
+        .cabinet {
           grid-column: auto;
         }
       }
@@ -535,7 +532,7 @@
       <header class="screen">
         <p class="kicker">ZINX ARCADE EST.2026</p>
         <h1>游戏大厅</h1>
-        <p class="sub">五台街机已通电 · 投一币，学累了就开一局</p>
+        <p class="sub">六台街机已通电 · 投一币，学累了就开一局</p>
         <p class="press-start">PRESS START<span class="cursor">▮</span></p>
       </header>
 
@@ -545,12 +542,14 @@
           <span>★ <b>俄罗斯方块</b> 已上架</span>
           <span>★ <b>盐线行动</b> 已上架</span>
           <span>★ <b>2048</b> 已上架</span>
+          <span>★ <b>小王子星球</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
           <span>★ <b>盐线行动</b> 已上架</span>
           <span>★ <b>2048</b> 已上架</span>
+          <span>★ <b>小王子星球</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
         </div>
@@ -635,6 +634,25 @@
               <div class="insert">
                 <span>▸ 投币开始</span>
                 <span class="stars">★★★</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet prince-card" href="littleprince/index.html">
+            <div class="crt">
+              <span class="game-emoji">🪐</span>
+              <span class="game-en">PRINCE</span>
+            </div>
+            <div class="panel-info">
+              <h3>小王子 · 星辰之旅</h3>
+              <p class="desc">
+                落在 B612 小行星上，点一下月亮换个人物：小王子、玫瑰、狐狸、蛇、飞行员和羊，各自说一段书里的话。整颗星球是实时渲染的。
+              </p>
+              <div class="tags">
+                <span>3D 漫游</span><span>点击交互</span><span>文学作品</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★☆</span>
               </div>
             </div>
           </a>
