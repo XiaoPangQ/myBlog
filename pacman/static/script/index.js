@@ -1009,7 +1009,10 @@
 			});
 			//事件绑定
 			stage.bind('keydown',function(e){
-				switch(e.keyCode){
+				// 本站改动：支持 WASD（W/A/S/D = 87/65/83/68），统一映射到方向键
+				var _k = e.keyCode;
+				if(_k===87){_k=38;}else if(_k===65){_k=37;}else if(_k===83){_k=40;}else if(_k===68){_k=39;}
+				switch(_k){
 					case 13: //回车
 					case 32: //空格
 					this.status = this.status==2?1:2;

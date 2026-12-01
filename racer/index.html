@@ -13,33 +13,42 @@
     html, body { background: var(--ink); }
     body {
       margin: 0; min-height: 100vh; color: #cfcfd6;
-      display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+      display: flex; align-items: center; justify-content: center; padding: 20px 16px;
       font-family: ui-monospace, Consolas, monospace;
     }
     /* 隐藏 FPS 探针与教程说明 */
     #stats, #instructions { display: none !important; }
-    /* 画布容器：等比例缩放，去掉旧版 margin 与黑框 */
+    /* 画布容器：同时按宽和高约束，保证小车不被切掉 */
     #racer {
       margin: 0 !important; float: none !important;
-      width: min(94vw, 1024px); aspect-ratio: 4 / 3; height: auto;
+      width: min(94vw, 1024px, calc((100vh - 104px) * 4 / 3));
+      aspect-ratio: 4 / 3; height: auto;
       border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
       box-shadow: 0 18px 50px #000000b3;
     }
     #canvas { width: 100% !important; height: 100% !important; }
     #hud { width: 100% !important; }
-    /* 静音键原本靠 margin-left 定位，改成贴右下角 */
-    #mute { position: fixed; right: 16px; bottom: 16px; margin: 0 !important; opacity: .55; }
+    /* 静音键贴右下角 */
+    #mute { position: fixed; right: 16px; bottom: 16px; margin: 0 !important; opacity: .5; z-index: 25; }
     #mute:hover { opacity: 1; }
-    /* 调参面板收进右下角，半透明；手机上直接隐藏（元素仍在 DOM 里，JS 不受影响） */
-    #controls {
-      position: fixed; top: 14px; right: 14px; float: none; width: 15.5em;
-      padding: 8px 10px; margin: 0; z-index: 20;
-      font-size: .68em; color: var(--dim);
-      background: #111119e6; border: 1px solid var(--line); border-radius: 8px;
-      max-height: 70vh; overflow: auto; backdrop-filter: blur(4px);
-      opacity: .42; transition: opacity .2s;
+    /* 调参面板：默认收起，展开后悬浮在右上，不再压住赛道 */
+    #tweak {
+      position: fixed; top: 14px; right: 14px; z-index: 20;
+      font-size: .68em; color: var(--dim); text-align: right;
     }
-    #controls:hover, #controls:focus-within { opacity: 1; }
+    #tweak > summary {
+      display: inline-block; padding: 5px 10px; cursor: pointer;
+      border: 1px solid var(--line); border-radius: 4px; background: #111119cc;
+      color: var(--dim); list-style: none; font-size: 11px; letter-spacing: .06em;
+    }
+    #tweak > summary::-webkit-details-marker { display: none; }
+    #tweak[open] > summary { color: #fff; border-color: #4a4a6a; }
+    #controls {
+      position: static !important; float: none !important;
+      width: 15.5em; padding: 10px; margin: 8px 0 0;
+      background: #0e0e16f2; border: 1px solid var(--line); border-radius: 8px;
+      max-height: 62vh; overflow: auto; backdrop-filter: blur(6px);
+    }
     #controls th { text-align: right; font-weight: 400; }
     #controls select, #controls input { width: 100%; }
     /* 返回大厅 */
@@ -52,14 +61,16 @@
     }
     #hall-back:hover, #hall-back:focus-visible { color: #fff; border-color: #4a4a6a; }
     @media (max-width: 860px) {
-      #controls { display: none; }
-      body { padding-top: 56px; }
+      #tweak { display: none; }
+      #racer { width: min(94vw, calc((100vh - 92px) * 4 / 3)); }
     }
   </style>
 </head> 
 
-<body> 
+<body>
+  <a id="hall-back" href="../indexGames.html">← 返回大厅</a> 
 
+  <details id="tweak"><summary>调参</summary>
   <table id="controls">
     <tr><td id="fps" colspan="2" align="right"></td></tr>
     <tr>
@@ -105,6 +116,7 @@
       <td><input id="fogDensity" type='range' min='0' max='50' title="integer (0-50)"></td>
     </tr>
   </table>
+  </details>
 
   <div id='instructions'>
     <p>Use the <b>arrow keys</b> to drive the car.</p>
