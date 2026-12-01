@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、Radius Raid、盐线行动、Space Huggers、Server Survival、小王子星球、鹈鹕骑车、吃豆人、复古赛车、Hextris，十二台街机，投一币开一局。" />
+      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、星域突袭、盐线行动、异星突围、云端防线、小王子星球、鹈鹕骑车、吃豆人、复古赛车，十一台街机，投一币开一局。" />
     <title>ZINX ARCADE · 游戏大厅</title>
     <meta name="theme-color" content="#0b0e1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -441,11 +441,9 @@
         --art-a: #c2410c;
         --art-b: #4c1d95;
       }
-      .hextris-card {
-        --accent: var(--cyan);
-        --art-a: #6d28d9;
-        --art-b: #1e1b4b;
-      }
+      /* 11 张卡：最后一行两张居中 */
+      .cabinets > :nth-child(10) { grid-column: 2 / span 2; }
+      .cabinets > :nth-child(11) { grid-column: 4 / span 2; }
       .ride-card {
         --accent: var(--violet);
         --art-a: #1d4ed8;
@@ -474,6 +472,13 @@
         }
         .cabinet {
           grid-column: auto;
+        }
+        /* 两列布局下最后一张落单，居中显示 */
+        .cabinets > :nth-child(10) { grid-column: auto; }
+        .cabinets > :nth-child(11) {
+          grid-column: 1 / -1;
+          justify-self: center;
+          width: calc(50% - 8px);
         }
       }
       @media (max-width: 860px) {
@@ -562,7 +567,7 @@
       <header class="screen">
         <p class="kicker">ZINX ARCADE EST.2026</p>
         <h1>游戏大厅</h1>
-        <p class="sub">十二台街机已通电 · 投一币，学累了就开一局</p>
+        <p class="sub">十一台街机已通电 · 投一币，学累了就开一局</p>
         <p class="press-start">PRESS START<span class="cursor">▮</span></p>
       </header>
 
@@ -571,27 +576,25 @@
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
           <span>★ <b>盐线行动</b> 已上架</span>
-          <span>★ <b>Radius Raid</b> 已上架</span>
-          <span>★ <b>Space Huggers</b> 已上架</span>
-          <span>★ <b>Server Survival</b> 已上架</span>
+          <span>★ <b>星域突袭</b> 已上架</span>
+          <span>★ <b>异星突围</b> 已上架</span>
+          <span>★ <b>云端防线</b> 已上架</span>
           <span>★ <b>2048</b> 已上架</span>
           <span>★ <b>小王子星球</b> 已上架</span>
           <span>★ <b>吃豆人</b> 已上架</span>
           <span>★ <b>复古赛车</b> 已上架</span>
-          <span>★ <b>Hextris</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
           <span>★ <b>盐线行动</b> 已上架</span>
-          <span>★ <b>Radius Raid</b> 已上架</span>
-          <span>★ <b>Space Huggers</b> 已上架</span>
-          <span>★ <b>Server Survival</b> 已上架</span>
+          <span>★ <b>星域突袭</b> 已上架</span>
+          <span>★ <b>异星突围</b> 已上架</span>
+          <span>★ <b>云端防线</b> 已上架</span>
           <span>★ <b>2048</b> 已上架</span>
           <span>★ <b>小王子星球</b> 已上架</span>
           <span>★ <b>吃豆人</b> 已上架</span>
           <span>★ <b>复古赛车</b> 已上架</span>
-          <span>★ <b>Hextris</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
         </div>
@@ -666,7 +669,7 @@
               <span class="game-en">RAID</span>
             </div>
             <div class="panel-info">
-              <h3>Radius Raid</h3>
+              <h3>星域突袭</h3>
               <p class="desc">
                 太空里的双摇杆射击：十几种敌人轮番压上来，五种道具随时翻盘，死了立刻再来一局。整套游戏连同音效压在一个 47KB 的单文件里。
               </p>
@@ -704,7 +707,7 @@
               <span class="game-en">HUGGERS</span>
             </div>
             <div class="panel-info">
-              <h3>Space Huggers</h3>
+              <h3>异星突围</h3>
               <p class="desc">
                 跑打型 roguelike 平台跳跃，地形能直接轰穿，每局随机生成。一局几分钟，死了重开，适合两节课之间。
               </p>
@@ -723,7 +726,7 @@
               <span class="game-en">CLOUD</span>
             </div>
             <div class="panel-info">
-              <h3>Server Survival</h3>
+              <h3>云端防线</h3>
               <p class="desc">
                 用塔防讲云架构：加负载均衡、开缓存、配自动扩容，扛住一波接一波的流量。二十五关战役，内置中文，玩完真能学到东西。
               </p>
@@ -805,25 +808,6 @@
               </p>
               <div class="tags">
                 <span>伪 3D 竞速</span><span>复古像素</span><span>可调画质</span>
-              </div>
-              <div class="insert">
-                <span>▸ 投币开始</span>
-                <span class="stars">★★☆</span>
-              </div>
-            </div>
-          </a>
-          <a class="cabinet hextris-card" href="hextris/index.html">
-            <div class="crt">
-              <span class="game-emoji">🧩</span>
-              <span class="game-en">HEXTRIS</span>
-            </div>
-            <div class="panel-info">
-              <h3>Hextris</h3>
-              <p class="desc">
-                六边形的俄罗斯方块：落块从三个方向同时压进来，转到哪边消哪边，连着消还有连击加成，越到后面手越忙。
-              </p>
-              <div class="tags">
-                <span>益智</span><span>拼手速</span><span>连击</span>
               </div>
               <div class="insert">
                 <span>▸ 投币开始</span>
