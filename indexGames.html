@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、星域突袭、盐线行动、异星突围、云端防线、小王子星球、鹈鹕骑车、吃豆人、复古赛车，十一台街机，投一币开一局。" />
+      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、星域突袭、盐线行动、异星突围、云端防线、小王子星球、鹈鹕骑车、吃豆人、复古赛车、等轴城市、电梯编程、未来竞速、OS13k，十五台街机，投一币开一局。" />
     <title>ZINX ARCADE · 游戏大厅</title>
     <meta name="theme-color" content="#0b0e1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -441,13 +441,31 @@
         --art-a: #c2410c;
         --art-b: #4c1d95;
       }
-      /* 11 张卡：最后一行两张居中 */
-      .cabinets > :nth-child(10) { grid-column: 2 / span 2; }
-      .cabinets > :nth-child(11) { grid-column: 4 / span 2; }
+      /* 15 张卡：5 行 3 列，正好铺满，不再需要居中偏移 */
       .ride-card {
         --accent: var(--violet);
         --art-a: #1d4ed8;
         --art-b: #4c1d95;
+      }
+      .isocity-card {
+        --accent: var(--amber);
+        --art-a: #4d7c0f;
+        --art-b: #14532d;
+      }
+      .elevator-card {
+        --accent: var(--cyan);
+        --art-a: #0e7490;
+        --art-b: #082f49;
+      }
+      .hexgl-card {
+        --accent: var(--magenta);
+        --art-a: #1d4ed8;
+        --art-b: #0b1220;
+      }
+      .os13k-card {
+        --accent: var(--violet);
+        --art-a: #7c3aed;
+        --art-b: #1e1b4b;
       }
       footer {
         display: flex;
@@ -567,7 +585,7 @@
       <header class="screen">
         <p class="kicker">ZINX ARCADE EST.2026</p>
         <h1>游戏大厅</h1>
-        <p class="sub">十一台街机已通电 · 投一币，学累了就开一局</p>
+        <p class="sub">十五台街机已通电 · 投一币，学累了就开一局</p>
         <p class="press-start">PRESS START<span class="cursor">▮</span></p>
       </header>
 
@@ -584,6 +602,10 @@
           <span>★ <b>吃豆人</b> 已上架</span>
           <span>★ <b>复古赛车</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
+          <span>★ <b>等轴城市</b> 已上架</span>
+          <span>★ <b>电梯编程</b> 已上架</span>
+          <span>★ <b>未来竞速</b> 已上架</span>
+          <span>★ <b>OS13k</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
@@ -596,6 +618,10 @@
           <span>★ <b>吃豆人</b> 已上架</span>
           <span>★ <b>复古赛车</b> 已上架</span>
           <span>★ <b>鹈鹕骑车</b> 已上架</span>
+          <span>★ <b>等轴城市</b> 已上架</span>
+          <span>★ <b>电梯编程</b> 已上架</span>
+          <span>★ <b>未来竞速</b> 已上架</span>
+          <span>★ <b>OS13k</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
         </div>
       </div>
@@ -793,6 +819,82 @@
               <div class="insert">
                 <span>▸ 投币开始</span>
                 <span class="stars">★★★</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet isocity-card" href="isocity/index.html">
+            <div class="crt">
+              <span class="game-emoji">🏙️</span>
+              <span class="game-en">ISOCITY</span>
+            </div>
+            <div class="panel-info">
+              <h3>等轴城市</h3>
+              <p class="desc">
+                77 个等轴地块，从一个空盘子开始铺：草地、马路、斑马线、水塘、一到五层的楼。纯沙盒，没有失败，右键拆掉重来；你摆的城会写进网址，能直接分享给朋友。
+              </p>
+              <div class="tags">
+                <span>等轴视角</span><span>沙盒建造</span><span>存档可分享</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★☆</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet elevator-card" href="elevatorsaga/index.html">
+            <div class="crt">
+              <span class="game-emoji">🛗</span>
+              <span class="game-en">ELEVATOR</span>
+            </div>
+            <div class="panel-info">
+              <h3>电梯编程</h3>
+              <p class="desc">
+                你不是在开电梯，你是在写让电梯变聪明的代码。十八关逐级加压：从"把人送上去"到"平均等待不许超过几秒"。改 init / update 两个函数，点 Start 就开跑。
+              </p>
+              <div class="tags">
+                <span>编程解谜</span><span>写 JS</span><span>十八关</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★★</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet hexgl-card" href="hexgl/index.html">
+            <div class="crt">
+              <span class="game-emoji">🛸</span>
+              <span class="game-en">HEXGL</span>
+            </div>
+            <div class="panel-info">
+              <h3>未来竞速</h3>
+              <p class="desc">
+                悬浮战机贴着环形赛道狂飙，三圈定胜负。护盾撞一下就掉，掉了就回起点。真正的 3D，画质和操控方式在开始界面里切，手机能切触屏操作。
+              </p>
+              <div class="tags">
+                <span>3D 竞速</span><span>第一人称</span><span>三圈决胜</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★★</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet os13k-card" href="os13k/index.html">
+            <div class="crt">
+              <span class="game-emoji">🖥️</span>
+              <span class="game-en">OS13K</span>
+            </div>
+            <div class="panel-info">
+              <h3>OS13k 微型系统</h3>
+              <p class="desc">
+                一个塞进浏览器的微型操作系统：桌面、任务栏、能拖能缩的窗口，里面装着扫雷、纸牌、钢琴、图形计算器，还有一柜子 13KB 小游戏。点图标就开，纯猎奇。
+              </p>
+              <div class="tags">
+                <span>猎奇</span><span>内含多个小游戏</span><span>可逛很久</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★☆</span>
               </div>
             </div>
           </a>

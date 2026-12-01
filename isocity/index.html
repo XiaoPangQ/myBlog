@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#fff">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>等轴城市 · 画一座城</title>
+<link rel="icon" href="favicon.png" sizes="256x256">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="stylesheet" href="css/main.css">
+<style>
+  .hall-back {
+    position: fixed; z-index: 99999; right: 14px; bottom: 14px;
+    padding: 7px 13px; border-radius: 8px;
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    letter-spacing: .06em; text-decoration: none;
+    color: #e8e6df; background: #14121ccc; border: 1px solid #ffffff2e;
+    backdrop-filter: blur(4px);
+    transition: color .18s, border-color .18s, background .18s;
+  }
+  .hall-back:hover, .hall-back:focus-visible { color: #fff; border-color: #b05355; background: #1d1a26e6; }
+  #hint {
+    position: fixed; z-index: 9999; left: 50%; bottom: 18px; transform: translateX(-50%);
+    max-width: calc(100% - 28px); box-sizing: border-box;
+    padding: 8px 16px; border-radius: 999px; white-space: nowrap;
+    font: 12.5px/1.4 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    letter-spacing: .04em; color: #5c5748; background: #ffffffd9;
+    box-shadow: 0 4px 18px #0000001f; pointer-events: none;
+    transition: opacity .5s, transform .5s;
+  }
+  #hint.gone { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  @media (max-width: 966px) {
+    #hint { font-size: 11.5px; bottom: 56px; white-space: normal; width: calc(100% - 32px); text-align: center; border-radius: 12px; }
+    #bg, #fg { max-width: 100%; height: auto; }
+    .hall-back { right: 10px; bottom: 10px; padding: 6px 11px; }
+  }
+</style>
+</head>
+<body>
+
+<a class="hall-back" href="../indexGames.html">← 返回大厅</a>
+
+<div id="hint">左边挑一个图块，点网格盖上去 · 右键拆除 · 城市场景会写进网址，可以直接分享</div>
+
+<section id="main">
+	<div id="tools"></div>
+	<div id="area">
+		<div id="stage">
+			<canvas id="bg"></canvas>
+			<canvas id="fg"></canvas>
+		</div>
+	</div>
+</section>
+<script src="js/main.js"></script>
+
+</body>
+</html>
