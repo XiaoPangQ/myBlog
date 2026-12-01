@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>吃豆人 · Pac-Man</title>
+  <meta name="description" content="经典街机吃豆人：吃掉所有豆子，躲开四只幽灵，能量豆反击。" />
+  <link rel="shortcut icon" href="favicon.png" />
+  <style>
+    /* 本站包装层：游戏本体来自 mumuy/pacman（MIT），此处只提供页面外壳与返回入口 */
+    :root { --ink: #08080c; --line: #24243a; --bone: #e8e4da; --dim: #8a8aa0; --signal: #ffcc00; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: var(--ink); color: var(--bone);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 56px 16px 28px;
+      font: 400 13px/1.6 ui-monospace, Consolas, monospace;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(60% 50% at 50% 40%, #131328 0%, #08080c 70%);
+    }
+    .hall-back {
+      position: fixed; z-index: 10; top: 14px; left: 14px;
+      padding: 6px 11px; border: 1px solid var(--line);
+      color: var(--dim); background: #0b0b12cc; text-decoration: none;
+      letter-spacing: .06em; transition: color .18s, border-color .18s;
+    }
+    .hall-back:hover, .hall-back:focus-visible { color: var(--bone); border-color: #4a4a6a; }
+    .stage { position: relative; line-height: 0; }
+    canvas {
+      display: block; max-width: 100%; height: auto;
+      background: #000; border-radius: 10px;
+      box-shadow: 0 0 0 1px #2a2a44, 0 18px 50px #000000b3;
+    }
+    .hint { position: relative; margin: 0; color: var(--dim); text-align: center; font-size: 12px; }
+    .hint b { color: var(--signal); font-weight: 600; }
+    @media (max-width: 640px) {
+      body { padding-top: 54px; }
+      .hint { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="hall-back" href="../indexGames.html">← 返回大厅</a>
+
+  <div class="stage">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <p class="hint"><b>方向键 / WASD</b> 移动　·　<b>空格</b> 暂停　·　吃掉所有豆子过关</p>
+
+  <script src="static/script/game.js"></script>
+  <script src="static/script/index.js"></script>
+</body>
+</html>
