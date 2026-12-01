@@ -195,6 +195,18 @@ export async function loadAssets(onProgress = () => {}) {
     let imageCount = 0;
     let fallbackCount = 0;
 
+    // 先把所有图片请求一次性发出去（浏览器会按 HTTP/2 多路复用并发拉取），
+    // 下面主循环再逐张 await。否则 57 张图就是 57 次串行往返，网络延迟
+    // 会全部叠加在加载条上。
+    const preload = new Map();
+    for (const entry of ASSET_MANIFEST) {
+        if (!entry.filename) continue;
+        preload.set(
+            entry.id,
+            loadImageElement(`assets/${entry.filename}`).catch(() => null),
+        );
+    }
+
     for (let i = 0; i < total; i++) {
         const entry = ASSET_MANIFEST[i];
         const meta = {
@@ -213,7 +225,8 @@ export async function loadAssets(onProgress = () => {}) {
 
         if (entry.filename) {
             try {
-                const img = await loadImageElement(`assets/${entry.filename}`);
+                const img = await preload.get(entry.id);
+                if (!img) throw new Error(`Image not found: ${entry.filename}`);
                 record = imageToAsset(img, entry.footprint, entry.kind, {
                     sizeScale: entry.sizeScale ?? 1,
                     tileLike:  entry.tileLike === true,

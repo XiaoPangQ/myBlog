@@ -28,12 +28,12 @@ import * as A from './assetDefinitions.js';
 
 const T = (id, name, foot = { w: 1, d: 1 }) => ({
     id, name, category: 'terrain', footprint: foot, kind: 'terrain',
-    filename: `${id}.png`, sizeScale: 1,
+    filename: `${id}.webp`, sizeScale: 1,
 });
 const O = (category, defaultScale = 1) =>
     (id, name, foot = { w: 1, d: 1 }, sizeScale = defaultScale) => ({
         id, name, category, footprint: foot, kind: 'object',
-        filename: `${id}.png`, sizeScale,
+        filename: `${id}.webp`, sizeScale,
     });
 const N = O('nature', 0.85);
 const P = O('props',  0.5);
@@ -104,9 +104,9 @@ export const ASSET_MANIFEST = [
     // Garden beds and crop patches already include their own box/slab depth
     // in the PNG. Keep them intact and anchor their painted bottom edge to
     // the cell front corner so they sit on, not above, the highlighted cell.
-    { ...W('garden_bed',   '花坛', { w: 1, d: 1 }, 0.95), filename: 'newAsset/Garden Bed.png', fitCell: true, flatBase: true, noShadow: true, builder: A.plantedGardenBed },
-    { ...W('crop_patch',   '菜地', { w: 1, d: 1 }, 0.95), filename: 'newAsset/Crop Patch.png', fitCell: true, flatBase: true, noShadow: true, builder: A.cropPatch },
-    { ...W('veg_garden',   '菜园', { w: 1, d: 1 }, 0.95), filename: 'newAsset/Veg Garden.png', fitCell: true, flatBase: true, noShadow: true, builder: A.vegetableGarden },
+    { ...W('garden_bed',   '花坛', { w: 1, d: 1 }, 0.95), filename: 'newAsset/Garden Bed.webp', fitCell: true, flatBase: true, noShadow: true, builder: A.plantedGardenBed },
+    { ...W('crop_patch',   '菜地', { w: 1, d: 1 }, 0.95), filename: 'newAsset/Crop Patch.webp', fitCell: true, flatBase: true, noShadow: true, builder: A.cropPatch },
+    { ...W('veg_garden',   '菜园', { w: 1, d: 1 }, 0.95), filename: 'newAsset/Veg Garden.webp', fitCell: true, flatBase: true, noShadow: true, builder: A.vegetableGarden },
 
     // ── BUILDINGS ─────────────────────────────────────────────────
     { ...B('house',         '白屋',         { w: 2, d: 2 }), builder: A.smallMykonosHouse },

@@ -1,7 +1,7 @@
 /**
  * imageToAsset.js
  *
- * Takes a freshly loaded HTMLImageElement (from /assets/<id>.png) and turns
+ * Takes a freshly loaded HTMLImageElement (from /assets/<id>.webp) and turns
  * it into the canonical asset record used everywhere else in the game:
  *   { canvas, width, height, anchorX, anchorY }
  *
