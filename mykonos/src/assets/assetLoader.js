@@ -21,6 +21,55 @@ import { renderVoxels } from './voxelRenderer.js';
 let _assets = null;
 
 /**
+ * 素材图集。
+ *
+ * GitHub Pages 走 HTTP/1.1，浏览器对同一主机只开 6 条连接，所以 57 张素材
+ * 要排十轮队——每轮都得吃一次 RTT，高延迟链路上这些延迟会全部叠在加载条上。
+ * 把所有素材打进一张 atlas.webp，配一份 atlas.json 记录每张的矩形，请求数
+ * 从 57 降到 2，代价只是加载时多切一刀 canvas。
+ *
+ * 图集缺失时整站仍可使用：走到下面的程序化体素兜底。
+ */
+let _atlas = null;
+
+async function loadAtlas() {
+    if (_atlas) return _atlas;
+    try {
+        const bust = Date.now().toString(36);
+        const [meta, img] = await Promise.all([
+            fetch(`assets/atlas.json?v=${bust}`).then(r => r.json()),
+            loadImageElement('assets/atlas.webp'),
+        ]);
+        const frames = meta.frames ?? {};
+        // 一次性把所有切片都排上（createImageBitmap 在解码线程做裁剪，
+        // 比主线程从一张上千万像素的图上 drawImage 快得多），
+        // 主循环到时直接 await 命中的那一个。
+        const slices = new Map();
+        for (const [key, rect] of Object.entries(frames)) {
+            slices.set(key, sliceFrame(img, rect));
+        }
+        _atlas = { img, frames, slices };
+    } catch {
+        _atlas = null;
+    }
+    return _atlas;
+}
+
+/** 从图集里切出一张素材，返回与原图等尺寸的位图。 */
+async function sliceFrame(atlasImg, rect) {
+    const [x, y, w, h] = rect;
+    try {
+        return await createImageBitmap(atlasImg, x, y, w, h);
+    } catch {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        c.getContext('2d').drawImage(atlasImg, x, y, w, h, 0, 0, w, h);
+        return c;
+    }
+}
+
+/**
  * Quality knobs for asset pre-rendering.
  *
  * DISPLAY_SUPERSAMPLE: how many times the asset's display (CSS) size we
@@ -195,17 +244,9 @@ export async function loadAssets(onProgress = () => {}) {
     let imageCount = 0;
     let fallbackCount = 0;
 
-    // 先把所有图片请求一次性发出去（浏览器会按 HTTP/2 多路复用并发拉取），
-    // 下面主循环再逐张 await。否则 57 张图就是 57 次串行往返，网络延迟
-    // 会全部叠加在加载条上。
-    const preload = new Map();
-    for (const entry of ASSET_MANIFEST) {
-        if (!entry.filename) continue;
-        preload.set(
-            entry.id,
-            loadImageElement(`assets/${entry.filename}`).catch(() => null),
-        );
-    }
+    // 先把图集拉下来（两个请求，可并发），下面主循环直接从图集切图，
+    // 不再有每张素材一次往返。
+    const atlas = await loadAtlas();
 
     for (let i = 0; i < total; i++) {
         const entry = ASSET_MANIFEST[i];
@@ -225,8 +266,10 @@ export async function loadAssets(onProgress = () => {}) {
 
         if (entry.filename) {
             try {
-                const img = await preload.get(entry.id);
-                if (!img) throw new Error(`Image not found: ${entry.filename}`);
+                const slice = atlas?.slices?.get(entry.filename);
+                const img = slice
+                    ? await slice
+                    : await loadImageElement(`assets/${entry.filename}`);
                 record = imageToAsset(img, entry.footprint, entry.kind, {
                     sizeScale: entry.sizeScale ?? 1,
                     tileLike:  entry.tileLike === true,
