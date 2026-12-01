@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、星域突袭、盐线行动、异星突围、云端防线、小王子星球、鹈鹕骑车、吃豆人、复古赛车、等轴城市、电梯编程、未来竞速、OS13k、模拟城市，十六台街机，投一币开一局。" />
+      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、星域突袭、盐线行动、异星突围、云端防线、小王子星球、鹈鹕骑车、吃豆人、复古赛车、等轴城市、电梯编程、未来竞速、OS13k、模拟城市、米克诺斯岛，十七台街机，投一币开一局。" />
     <title>ZINX ARCADE · 游戏大厅</title>
     <meta name="theme-color" content="#0b0e1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -441,8 +441,9 @@
         --art-a: #c2410c;
         --art-b: #4c1d95;
       }
-      /* 16 张卡：最后一行只 1 张，居中放 */
-      .cabinets > :nth-child(16) { grid-column: 3 / span 2; }
+      /* 17 张卡：5 整行 + 末行 2 张居中 */
+      .cabinets > :nth-child(16) { grid-column: 2 / span 2; }
+      .cabinets > :nth-child(17) { grid-column: 4 / span 2; }
       .ride-card {
         --accent: var(--violet);
         --art-a: #1d4ed8;
@@ -462,6 +463,11 @@
         --accent: var(--magenta);
         --art-a: #1d4ed8;
         --art-b: #0b1220;
+      }
+      .mykonos-card {
+        --accent: var(--cyan);
+        --art-a: #0e7490;
+        --art-b: #1e3a5f;
       }
       .simcity-card {
         --accent: var(--cyan);
@@ -591,7 +597,7 @@
       <header class="screen">
         <p class="kicker">ZINX ARCADE EST.2026</p>
         <h1>游戏大厅</h1>
-        <p class="sub">十六台街机已通电 · 投一币，学累了就开一局</p>
+        <p class="sub">十七台街机已通电 · 投一币，学累了就开一局</p>
         <p class="press-start">PRESS START<span class="cursor">▮</span></p>
       </header>
 
@@ -613,6 +619,7 @@
           <span>★ <b>未来竞速</b> 已上架</span>
           <span>★ <b>OS13k</b> 已上架</span>
           <span>★ <b>模拟城市</b> 已上架</span>
+          <span>★ <b>米克诺斯岛</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
@@ -630,6 +637,7 @@
           <span>★ <b>未来竞速</b> 已上架</span>
           <span>★ <b>OS13k</b> 已上架</span>
           <span>★ <b>模拟城市</b> 已上架</span>
+          <span>★ <b>米克诺斯岛</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
         </div>
       </div>
@@ -903,6 +911,25 @@
               <div class="insert">
                 <span>▸ 投币开始</span>
                 <span class="stars">★★☆</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet mykonos-card" href="mykonos/index.html">
+            <div class="crt">
+              <span class="game-emoji">🏛️</span>
+              <span class="game-en">MYKONOS</span>
+            </div>
+            <div class="panel-info">
+              <h3>米克诺斯岛</h3>
+              <p class="desc">
+                等轴体素风的爱琴海小岛：白墙、蓝顶、三角梅、风车、三角梅爬满藤架。五十多种手绘质感的体素素材，放下就有投影和 AO。鼠标点点就能盖房子，手机能双指缩放。
+              </p>
+              <div class="tags">
+                <span>体素建造</span><span>画面党</span><span>支持手机</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★★</span>
               </div>
             </div>
           </a>
