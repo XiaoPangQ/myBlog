@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、星域突袭、盐线行动、异星突围、云端防线、小王子星球、鹈鹕骑车、吃豆人、复古赛车、等轴城市、电梯编程、未来竞速、OS13k，十五台街机，投一币开一局。" />
+      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、星域突袭、盐线行动、异星突围、云端防线、小王子星球、鹈鹕骑车、吃豆人、复古赛车、等轴城市、电梯编程、未来竞速、OS13k、模拟城市，十六台街机，投一币开一局。" />
     <title>ZINX ARCADE · 游戏大厅</title>
     <meta name="theme-color" content="#0b0e1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -441,7 +441,8 @@
         --art-a: #c2410c;
         --art-b: #4c1d95;
       }
-      /* 15 张卡：5 行 3 列，正好铺满，不再需要居中偏移 */
+      /* 16 张卡：最后一行只 1 张，居中放 */
+      .cabinets > :nth-child(16) { grid-column: 3 / span 2; }
       .ride-card {
         --accent: var(--violet);
         --art-a: #1d4ed8;
@@ -461,6 +462,11 @@
         --accent: var(--magenta);
         --art-a: #1d4ed8;
         --art-b: #0b1220;
+      }
+      .simcity-card {
+        --accent: var(--cyan);
+        --art-a: #0f766e;
+        --art-b: #0c1a24;
       }
       .os13k-card {
         --accent: var(--violet);
@@ -585,7 +591,7 @@
       <header class="screen">
         <p class="kicker">ZINX ARCADE EST.2026</p>
         <h1>游戏大厅</h1>
-        <p class="sub">十五台街机已通电 · 投一币，学累了就开一局</p>
+        <p class="sub">十六台街机已通电 · 投一币，学累了就开一局</p>
         <p class="press-start">PRESS START<span class="cursor">▮</span></p>
       </header>
 
@@ -606,6 +612,7 @@
           <span>★ <b>电梯编程</b> 已上架</span>
           <span>★ <b>未来竞速</b> 已上架</span>
           <span>★ <b>OS13k</b> 已上架</span>
+          <span>★ <b>模拟城市</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
@@ -622,6 +629,7 @@
           <span>★ <b>电梯编程</b> 已上架</span>
           <span>★ <b>未来竞速</b> 已上架</span>
           <span>★ <b>OS13k</b> 已上架</span>
+          <span>★ <b>模拟城市</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
         </div>
       </div>
@@ -895,6 +903,25 @@
               <div class="insert">
                 <span>▸ 投币开始</span>
                 <span class="stars">★★☆</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet simcity-card" href="micropolis/index.html">
+            <div class="crt">
+              <span class="game-emoji">🏗️</span>
+              <span class="game-en">SIM CITY</span>
+            </div>
+            <div class="panel-info">
+              <h3>模拟城市</h3>
+              <p class="desc">
+                当年那款城市规划模拟器的 JS 复刻。你是市长：划住宅商业工业区、修路通电、盖消防警察、调税率看预算，月底结算——收支、人口、污染、犯罪、民意全都在跳数字，市长干得好不好市民会投票。
+              </p>
+              <div class="tags">
+                <span>经营模拟</span><span>真数值</span><span>有灾难</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★★</span>
               </div>
             </div>
           </a>
