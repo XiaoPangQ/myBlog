@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、星域突袭、盐线行动、异星突围、云端防线、小王子星球、鹈鹕骑车、吃豆人、复古赛车、等轴城市、电梯编程、未来竞速、OS13k、模拟城市、米克诺斯岛，十七台街机，投一币开一局。" />
+      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、星域突袭、盐线行动、异星突围、云端防线、小王子星球、鹈鹕骑车、吃豆人、复古赛车、等轴城市、电梯编程、未来竞速、OS13k、模拟城市、米克诺斯岛、迷失迷宫、墨刃、低多边形赛车，二十台街机，投一币开一局。" />
     <title>ZINX ARCADE · 游戏大厅</title>
     <meta name="theme-color" content="#0b0e1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -441,9 +441,29 @@
         --art-a: #c2410c;
         --art-b: #4c1d95;
       }
-      /* 17 张卡：5 整行 + 末行 2 张居中 */
-      .cabinets > :nth-child(16) { grid-column: 2 / span 2; }
-      .cabinets > :nth-child(17) { grid-column: 4 / span 2; }
+      /* 20 张卡：6 整行 + 末行 2 张居中 */
+      .cabinets > :nth-child(19) { grid-column: 2 / span 2; }
+      .cabinets > :nth-child(20) { grid-column: 4 / span 2; }
+      .astray-card {
+        --accent: var(--amber);
+        --art-a: #78350f;
+        --art-b: #1c1917;
+      }
+      .inkblade-card {
+        --accent: var(--magenta);
+        --art-a: #9f1239;
+        --art-b: #111b24;
+      }
+      .racing-card {
+        --accent: var(--amber);
+        --art-a: #c2410c;
+        --art-b: #1e293b;
+      }
+      .sakura-card {
+        --accent: var(--magenta);
+        --art-a: #be185d;
+        --art-b: #1f2937;
+      }
       .ride-card {
         --accent: var(--violet);
         --art-a: #1d4ed8;
@@ -597,7 +617,7 @@
       <header class="screen">
         <p class="kicker">ZINX ARCADE EST.2026</p>
         <h1>游戏大厅</h1>
-        <p class="sub">十七台街机已通电 · 投一币，学累了就开一局</p>
+        <p class="sub">二十台街机已通电 · 投一币，学累了就开一局</p>
         <p class="press-start">PRESS START<span class="cursor">▮</span></p>
       </header>
 
@@ -620,6 +640,9 @@
           <span>★ <b>OS13k</b> 已上架</span>
           <span>★ <b>模拟城市</b> 已上架</span>
           <span>★ <b>米克诺斯岛</b> 已上架</span>
+          <span>★ <b>迷失迷宫</b> 已上架</span>
+          <span>★ <b>墨刃</b> 已上架</span>
+          <span>★ <b>低多边形赛车</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
@@ -638,6 +661,9 @@
           <span>★ <b>OS13k</b> 已上架</span>
           <span>★ <b>模拟城市</b> 已上架</span>
           <span>★ <b>米克诺斯岛</b> 已上架</span>
+          <span>★ <b>迷失迷宫</b> 已上架</span>
+          <span>★ <b>墨刃</b> 已上架</span>
+          <span>★ <b>低多边形赛车</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
         </div>
       </div>
@@ -964,6 +990,63 @@
               </p>
               <div class="tags">
                 <span>伪 3D 竞速</span><span>复古像素</span><span>可调画质</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★☆</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet astray-card" href="astray/index.html">
+            <div class="crt">
+              <span class="game-emoji">🧱</span>
+              <span class="game-en">ASTRAY</span>
+            </div>
+            <div class="panel-info">
+              <h3>迷失迷宫</h3>
+              <p class="desc">
+                推着一颗金球在砖石迷宫里找出路。墙缝透光、四周压暗，越往里走岔路越多。方向键控制，也可以按 h j k l（Vim 习惯），手机上有虚拟方向键。
+              </p>
+              <div class="tags">
+                <span>迷宫解谜</span><span>氛围向</span><span>支持手机</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★☆</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet inkblade-card" href="inkblade/index.html">
+            <div class="crt">
+              <span class="game-emoji">🗡️</span>
+              <span class="game-en">INK BLADE</span>
+            </div>
+            <div class="panel-info">
+              <h3>墨刃</h3>
+              <p class="desc">
+                水墨画里的横版刀剑动作。三连斩开路，格挡接精准弹反破势，挑空追斩、破势处决、墨影连斩。穿过雨夜竹林，去会那个白袍剑客。全中文，键盘和触屏都能打。
+              </p>
+              <div class="tags">
+                <span>动作闯关</span><span>水墨风</span><span>Boss 战</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★★</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet racing-card" href="racing/index.html">
+            <div class="crt">
+              <span class="game-emoji">🏁</span>
+              <span class="game-en">RACING</span>
+            </div>
+            <div class="panel-info">
+              <h3>低多边形赛车</h3>
+              <p class="desc">
+                3D 低多边形的荒漠赛道：红岩、云、远处的桥，车后扬起尘土。油门、漂移、涡轮加速，弯道得提前收油。日落色调，跑完会报用时。需要键盘。
+              </p>
+              <div class="tags">
+                <span>3D 竞速</span><span>低多边形</span><span>需键盘</span>
               </div>
               <div class="insert">
                 <span>▸ 投币开始</span>
