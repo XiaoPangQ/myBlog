@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、星域突袭、盐线行动、异星突围、云端防线、小王子星球、鹈鹕骑车、吃豆人、复古赛车、等轴城市、电梯编程、未来竞速、OS13k、模拟城市、米克诺斯岛、迷失迷宫、墨刃、低多边形赛车，二十台街机，投一币开一局。" />
+      content="Zinx 街机厅：贪吃蛇、俄罗斯方块、2048、星域突袭、盐线行动、异星突围、云端防线、小王子星球、鹈鹕骑车、吃豆人、复古赛车、等轴城市、电梯编程、未来竞速、OS13k、模拟城市、米克诺斯岛、迷失迷宫、墨刃、低多边形赛车、桜幻想，二十一台街机，投一币开一局。" />
     <title>ZINX ARCADE · 游戏大厅</title>
     <meta name="theme-color" content="#0b0e1a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -441,9 +441,7 @@
         --art-a: #c2410c;
         --art-b: #4c1d95;
       }
-      /* 20 张卡：6 整行 + 末行 2 张居中 */
-      .cabinets > :nth-child(19) { grid-column: 2 / span 2; }
-      .cabinets > :nth-child(20) { grid-column: 4 / span 2; }
+      /* 21 张卡正好排满 7 行，无需末行居中 */
       .astray-card {
         --accent: var(--amber);
         --art-a: #78350f;
@@ -617,7 +615,7 @@
       <header class="screen">
         <p class="kicker">ZINX ARCADE EST.2026</p>
         <h1>游戏大厅</h1>
-        <p class="sub">二十台街机已通电 · 投一币，学累了就开一局</p>
+        <p class="sub">二十一台街机已通电 · 投一币，学累了就开一局</p>
         <p class="press-start">PRESS START<span class="cursor">▮</span></p>
       </header>
 
@@ -643,6 +641,7 @@
           <span>★ <b>迷失迷宫</b> 已上架</span>
           <span>★ <b>墨刃</b> 已上架</span>
           <span>★ <b>低多边形赛车</b> 已上架</span>
+          <span>★ <b>桜幻想</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
           <span>★ <b>贪吃蛇</b> 已上架</span>
           <span>★ <b>俄罗斯方块</b> 已上架</span>
@@ -664,6 +663,7 @@
           <span>★ <b>迷失迷宫</b> 已上架</span>
           <span>★ <b>墨刃</b> 已上架</span>
           <span>★ <b>低多边形赛车</b> 已上架</span>
+          <span>★ <b>桜幻想</b> 已上架</span>
           <span>★ 新游戏持续开发中</span>
         </div>
       </div>
@@ -1051,6 +1051,25 @@
               <div class="insert">
                 <span>▸ 投币开始</span>
                 <span class="stars">★★☆</span>
+              </div>
+            </div>
+          </a>
+          <a class="cabinet sakura-card" href="sakura/index.html">
+            <div class="crt">
+              <span class="game-emoji">🌸</span>
+              <span class="game-en">SAKURA</span>
+            </div>
+            <div class="panel-info">
+              <h3>桜幻想</h3>
+              <p class="desc">
+                坐一条苫舟顺流穿过日本河谷：春樱、夏夜萤火、秋枫、冬雪，四季与晨昏随时能切，雾雨风雪也会落下来。实时渲染的风景漫游，不用赢，看着就行。需要 WebGL 2。
+              </p>
+              <div class="tags">
+                <span>风景漫游</span><span>实时渲染</span><span>画面党</span>
+              </div>
+              <div class="insert">
+                <span>▸ 投币开始</span>
+                <span class="stars">★★★</span>
               </div>
             </div>
           </a>

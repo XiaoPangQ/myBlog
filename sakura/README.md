@@ -1,0 +1,22 @@
+# 桜幻想 · Sakura Fantasy（本站部署版）
+
+原项目：[billpwchan/sakura-fantasy](https://github.com/billpwchan/sakura-fantasy)。
+**代码 MIT**；素材各自有协议，全部允许再分发，明细见 `CREDITS.md` / `credits.html`。
+
+## 本站改动
+
+1. **默认只用 lo 层**：`src/main.js` 里原来桌面端默认走 `hi`（88MB 高精度模型流式加载），
+   改为始终 `lo`。静态托管拉不动 88MB，且两档在正常视距下差别很小。
+2. **删掉 `public/assets/models/hi/`**（88MB）后重新构建，产物 138MB → 38MB。
+3. **纹理降到 1024**：`public/assets/tex/*.webp` 由 2048 长边降到 1024、质量 82，
+   24MB → 12MB。远山、水面、树冠的观感基本无损。
+4. **加返回大厅 + 素材授权入口**：写在 `index.html` 的 `#site-links` 与一段内联 `<style>`，
+   z-index 30 盖在游戏 UI 之上。⚠️ 重新构建时这两处要重新插入（不在原项目源码里）。
+5. `credits.html` 由 `.workbuddy/build_sakura_credits.py` 从 `CREDITS.md` 生成；
+   雕像与几段寺院音效是 CC BY 4.0，必须署名，别删这个入口。
+
+## 说明
+
+- 需要 WebGL 2。桌面端默认画质低于原站（原站默认 hi），用 `?tier=hi` 也没用——hi 资源已删。
+- URL 参数仍可用：`?s=0..3` 季节、`?h=0..24` 时刻、`?w=clear|mist|rain|storm|snow` 天气、
+  `?z=-1640` 直接跳到某个河段。
