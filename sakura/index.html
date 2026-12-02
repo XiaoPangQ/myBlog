@@ -34,10 +34,32 @@
 #site-links a{color:#cbbfb4;text-decoration:none;letter-spacing:.08em;padding:7px 12px;border:1px solid rgba(203,191,180,.28);border-radius:999px;background:rgba(10,9,12,.42);backdrop-filter:blur(6px);transition:color .18s,border-color .18s,background .18s}
 #site-links a:hover{color:#fff3ea;border-color:rgba(255,243,234,.6);background:rgba(255,243,234,.1)}
 </style>
+<style>
+/* 本站补丁：进门前要生成整条河谷，给个明确交代，别让用户以为是死屏 */
+#hint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translateX(-50%);
+  z-index:6;pointer-events:none;text-align:center;color:rgba(243,237,226,.52);
+  font:500 12px/1.7 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:.14em;
+  transition:opacity .6s;white-space:nowrap}
+#hint b{display:block;color:rgba(243,237,226,.78);font-weight:600;letter-spacing:.2em;margin-bottom:4px}
+#hint.off{opacity:0}
+</style>
 </head>
 <body>
 <div id="site-links"><a href="../indexGames.html">← 返回大厅</a><a href="./credits.html" target="_blank" rel="noopener">素材授权</a><a href="javascript:location.reload()">↻ 重新加载</a></div>
+<div id="hint"><b>正在生成整条河谷 · <span id="hint-pct">0%</span></b>第一次进入要算完地形与草木，慢的话要一两分钟，请不要关闭页面</div>
 <canvas id="c" tabindex="0"></canvas>
 <div id="load"><div class="boot">桜幻想</div></div>
+<script>
+(function(){
+  var el=document.getElementById('hint'), pct=document.getElementById('hint-pct');
+  window.__P=function(v){
+    if(!pct) return;
+    var q=Math.min(1,v);
+    // 素材拉完（约 90%）之后是纯算力活：铺草木、上传贴图、烘一遍光影，这里要交代一句
+    pct.textContent=q>=0.89?'正在铺开草木与光影':Math.round(q*100)+'%';
+  };
+  window.__DONE=function(){ if(el) el.classList.add('off') };
+})();
+</script>
 </body>
 </html>
